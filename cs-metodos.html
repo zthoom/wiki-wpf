@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métodos · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group open"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html" class="active">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="csharp.html">Referencia C#</a> › Métodos</p>
+    <h1>Métodos</h1>
+    <p>Los métodos son acciones: se llaman con paréntesis, a diferencia de las propiedades.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Sobre qué</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Focus()</code></td>
+<td>Cualquier control</td>
+<td>Pone el cursor en él</td>
+</tr>
+<tr>
+<td><code>Clear()</code></td>
+<td><code>TextBox</code>, <code>PasswordBox</code></td>
+<td>Vacía el texto</td>
+</tr>
+<tr>
+<td><code>SelectAll()</code></td>
+<td><code>TextBox</code></td>
+<td>Selecciona todo el texto</td>
+</tr>
+<tr>
+<td><code>Close()</code></td>
+<td><code>Window</code></td>
+<td>Cierra la ventana</td>
+</tr>
+<tr>
+<td><code>Show()</code></td>
+<td><code>Window</code></td>
+<td>Abre una ventana no modal</td>
+</tr>
+<tr>
+<td><code>ShowDialog()</code></td>
+<td><code>Window</code></td>
+<td>Abre una ventana modal</td>
+</tr>
+<tr>
+<td><code>MessageBox.Show()</code></td>
+<td>—</td>
+<td>Muestra un mensaje</td>
+</tr>
+<tr>
+<td><code>Children.Add()</code></td>
+<td>Panel</td>
+<td>Añade un control</td>
+</tr>
+<tr>
+<td><code>Items.Add()</code></td>
+<td><code>ComboBox</code>, <code>ListBox</code></td>
+<td>Añade un elemento</td>
+</tr>
+<tr>
+<td><code>FindResource()</code></td>
+<td>Cualquier elemento</td>
+<td>Busca un recurso por su clave</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="focus">Focus()</h2>
+<p>Pone el foco del teclado en el control.</p>
+<pre><code class="language-csharp">‹control›.Focus();
+</code></pre>
+<pre><code class="language-csharp">private void Window_Loaded(object sender, RoutedEventArgs e)
+{
+    txtNombre.Focus();
+}
+</code></pre>
+<p class="callout"><strong>Atención:</strong> en el constructor puede no funcionar porque la ventana aún no se ve; mejor en <code>Loaded</code>. En XAML hay una alternativa: <code>FocusManager.FocusedElement="{Binding ElementName=txtNombre}"</code> en la ventana.</p>
+<h2 id="clear-y-selectall">Clear() y SelectAll()</h2>
+<pre><code class="language-csharp">txtNombre.Clear();       // igual que txtNombre.Text = &quot;&quot;;
+txtNombre.SelectAll();   // útil tras un error, para que el usuario reescriba
+</code></pre>
+<h2 id="close">Close()</h2>
+<p>Cierra la ventana. Lanza el evento <code>Closing</code>, que puede cancelar el cierre.</p>
+<pre><code class="language-csharp">private void Salir_Click(object sender, RoutedEventArgs e) =&gt; Close();
+</code></pre>
+<p>Para cerrar toda la aplicación desde cualquier ventana: <code>Application.Current.Shutdown();</code>.</p>
+<h2 id="show-y-showdialog">Show() y ShowDialog()</h2>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-csharp">var ‹ventana› = new ‹ClaseVentana›();
+‹ventana›.Owner = this;
+‹ventana›.Show();                  // no modal: no espera
+bool? r = ‹ventana›.ShowDialog();  // modal: espera a que se cierre
+</code></pre>
+<p><strong>Ejemplo con resultado</strong></p>
+<pre><code class="language-csharp">// En MainWindow
+var alta = new AltaWindow();
+alta.Owner = this;
+if (alta.ShowDialog() == true)
+{
+    lstAlumnos.Items.Add(alta.NombreIntroducido);
+}
+
+// En AltaWindow
+public string NombreIntroducido { get; private set; } = &quot;&quot;;
+
+private void Aceptar_Click(object sender, RoutedEventArgs e)
+{
+    NombreIntroducido = txtNombre.Text;
+    DialogResult = true;   // cierra la ventana y ShowDialog devuelve true
+}
+</code></pre>
+<p class="callout"><strong>Atención:</strong> <code>DialogResult</code> solo puede asignarse en ventanas abiertas con <code>ShowDialog()</code>; con <code>Show()</code> da excepción. Un botón con <code>IsCancel="True"</code> cierra el diálogo devolviendo <code>false</code> sin código.</p>
+<h2 id="messageboxshow">MessageBox.Show()</h2>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-csharp">MessageBoxResult r = MessageBox.Show(&quot;‹mensaje›&quot;, &quot;‹título›&quot;, MessageBoxButton.‹botones›, MessageBoxImage.‹icono›);
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MessageBoxButton</code></td>
+<td><code>OK</code>, <code>OKCancel</code>, <code>YesNo</code>, <code>YesNoCancel</code></td>
+</tr>
+<tr>
+<td><code>MessageBoxImage</code></td>
+<td><code>None</code>, <code>Information</code>, <code>Warning</code>, <code>Error</code>, <code>Question</code></td>
+</tr>
+<tr>
+<td>Resultado (<code>MessageBoxResult</code>)</td>
+<td><code>OK</code>, <code>Cancel</code>, <code>Yes</code>, <code>No</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-csharp">MessageBox.Show(&quot;Datos guardados&quot;, &quot;Guardar&quot;, MessageBoxButton.OK, MessageBoxImage.Information);
+
+if (MessageBox.Show(&quot;¿Borrar el registro?&quot;, &quot;Confirmar&quot;,
+        MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+{
+    lstAlumnos.Items.Remove(lstAlumnos.SelectedItem);
+}
+</code></pre>
+<h2 id="childrenadd-y-remove">Children.Add() y Remove()</h2>
+<p>Añade o quita controles de un panel desde código.</p>
+<pre><code class="language-csharp">var b = new Button { Content = &quot;Nuevo&quot;, Margin = new Thickness(4) };
+panelBotones.Children.Add(b);
+panelBotones.Children.Remove(b);
+panelBotones.Children.Clear();
+int n = panelBotones.Children.Count;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> un control solo puede estar en un panel a la vez; para moverlo, primero hay que quitarlo del anterior.</p>
+<h2 id="itemsadd-remove-y-clear">Items.Add(), Remove() y Clear()</h2>
+<p>Gestiona los elementos de un <code>ComboBox</code> o <code>ListBox</code>.</p>
+<pre><code class="language-csharp">lstAlumnos.Items.Add(&quot;Ana&quot;);
+lstAlumnos.Items.Remove(lstAlumnos.SelectedItem);
+lstAlumnos.Items.RemoveAt(0);
+lstAlumnos.Items.Clear();
+bool esta = lstAlumnos.Items.Contains(&quot;Ana&quot;);
+</code></pre>
+<p class="callout"><strong>Atención:</strong> cuando se trabaje con bindings, los elementos vendrán de <code>ItemsSource</code> y <code>Items.Add()</code> dará error. Es una de las razones para pasar a MVVM.</p>
+<h2 id="findresource-y-resources">FindResource() y Resources[]</h2>
+<pre><code class="language-csharp">var color = (Brush)FindResource(&quot;ColorPrincipal&quot;);          // busca hacia arriba; excepción si no existe
+var estilo = TryFindResource(&quot;BotonPeligro&quot;) as Style;       // null si no existe
+Application.Current.Resources[&quot;ColorPrincipal&quot;] = Brushes.DarkGreen;   // cambia un recurso global
+</code></pre>
+<p class="callout"><strong>Atención:</strong> cambiar un recurso solo actualiza los controles que lo usan con <code>DynamicResource</code>.</p>
+    <nav class="pager"><a class="prev" href="cs-codebehind.html">← Code-behind y propiedades</a><a class="next" href="cs-eventos.html">Eventos →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#focus">Focus()</a></li><li><a href="#clear-y-selectall">Clear() y SelectAll()</a></li><li><a href="#close">Close()</a></li><li><a href="#show-y-showdialog">Show() y ShowDialog()</a></li><li><a href="#messageboxshow">MessageBox.Show()</a></li><li><a href="#childrenadd-y-remove">Children.Add() y Remove()</a></li><li><a href="#itemsadd-remove-y-clear">Items.Add(), Remove() y Clear()</a></li><li><a href="#findresource-y-resources">FindResource() y Resources[]</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

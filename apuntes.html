@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuntes de clase · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html" class="active">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    
+    <h1>Apuntes de clase</h1>
+    <p>Resumen de lo explicado en cada lección, en el orden en que se ha dado. Para consultar un control, una propiedad o un método concreto, usa las pestañas de Referencia XAML y Referencia C#.</p>
+<h2 id="apuntes-1-xaml">Apuntes 1 · XAML</h2>
+<p>XAML es una forma de <strong>crear objetos de C# escribiendo etiquetas</strong>. Cada etiqueta crea un objeto y cada atributo da valor a una de sus propiedades.</p>
+<pre><code class="language-xml">&lt;Button Content=&quot;Aceptar&quot; Width=&quot;100&quot; Background=&quot;LightBlue&quot;/&gt;
+</code></pre>
+<p>equivale a:</p>
+<pre><code class="language-csharp">var b = new Button();
+b.Content = &quot;Aceptar&quot;;
+b.Width = 100;
+b.Background = Brushes.LightBlue;
+</code></pre>
+<h3 id="las-reglas-basicas">Las reglas básicas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Ejemplo</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etiqueta = objeto</td>
+<td><code>&lt;TextBox/&gt;</code></td>
+<td><code>new TextBox()</code></td>
+</tr>
+<tr>
+<td>Atributo = propiedad</td>
+<td><code>FontSize="16"</code></td>
+<td><code>FontSize = 16</code>; el texto se convierte solo al tipo correcto</td>
+</tr>
+<tr>
+<td>Anidar = contener</td>
+<td><code>&lt;StackPanel&gt;&lt;Button/&gt;&lt;/StackPanel&gt;</code></td>
+<td>El botón se añade a los hijos del panel</td>
+</tr>
+<tr>
+<td>Propiedad como elemento</td>
+<td><code>&lt;Button.Background&gt;…&lt;/Button.Background&gt;</code></td>
+<td>Igual que el atributo, para valores que no caben en un texto</td>
+</tr>
+<tr>
+<td>Nombre</td>
+<td><code>x:Name="txtNombre"</code></td>
+<td>Crea un campo para usar el control desde C#</td>
+</tr>
+<tr>
+<td>Mayúsculas</td>
+<td><code>Width</code>, no <code>width</code></td>
+<td>XAML distingue mayúsculas y minúsculas</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="propiedad-como-elemento">Propiedad como elemento</h3>
+<p>Se usa cuando el valor es otro objeto con varias propiedades, por ejemplo un degradado:</p>
+<pre><code class="language-xml">&lt;Button Content=&quot;Degradado&quot;&gt;
+    &lt;Button.Background&gt;
+        &lt;LinearGradientBrush&gt;
+            &lt;GradientStop Color=&quot;White&quot; Offset=&quot;0&quot;/&gt;
+            &lt;GradientStop Color=&quot;SteelBlue&quot; Offset=&quot;1&quot;/&gt;
+        &lt;/LinearGradientBrush&gt;
+    &lt;/Button.Background&gt;
+&lt;/Button&gt;
+</code></pre>
+<p><code>&lt;Button.Background&gt;</code> no crea ningún objeto: solo indica a qué propiedad va lo que hay dentro. Una propiedad no puede darse dos veces (atributo y elemento a la vez): da error.</p>
+<h3 id="que-pasa-al-compilar-y-al-ejecutar">Qué pasa al compilar y al ejecutar</h3>
+<ol>
+<li>Visual Studio genera el archivo <code>MainWindow.g.cs</code> con un campo por cada <code>x:Name</code>. Por eso <code>txtNombre</code> existe en el code-behind sin declararlo.</li>
+<li>Al ejecutar, el constructor llama a <code>InitializeComponent()</code>, que lee el XAML y crea los objetos.</li>
+</ol>
+<p>Regla práctica: <strong>no uses un control antes de <code>InitializeComponent()</code></strong>; todavía vale <code>null</code>.</p>
+<p>Todo lo que se hace en XAML puede hacerse en C#, pero la interfaz se diseña en XAML y el comportamiento se programa en C#. Separarlo así es el primer paso hacia MVVM.</p>
+<h2 id="apuntes-2-contenedores">Apuntes 2 · Contenedores</h2>
+<p>Una ventana solo admite <strong>un hijo</strong>, así que casi siempre ese hijo es un panel, y el panel decide dónde va cada control. Elegir bien el panel ahorra la mayoría de problemas de colocación.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Cómo coloca a sus hijos</th>
+<th>Cuándo usarlo</th>
+<th>Propiedades clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StackPanel</code></td>
+<td>Uno detrás de otro, en vertical u horizontal</td>
+<td>Formularios sencillos, barras de botones</td>
+<td><code>Orientation</code></td>
+</tr>
+<tr>
+<td><code>Grid</code></td>
+<td>En una tabla de filas y columnas</td>
+<td>La estructura principal de casi cualquier ventana</td>
+<td><code>RowDefinitions</code>, <code>ColumnDefinitions</code>, <code>Grid.Row</code>, <code>Grid.Column</code>, <code>Grid.ColumnSpan</code></td>
+</tr>
+<tr>
+<td><code>DockPanel</code></td>
+<td>Pegados a un borde; el último rellena el resto</td>
+<td>Ventana con menú arriba, barra de estado abajo y contenido en medio</td>
+<td><code>DockPanel.Dock</code>, <code>LastChildFill</code></td>
+</tr>
+<tr>
+<td><code>WrapPanel</code></td>
+<td>Como <code>StackPanel</code>, pero salta de línea si no cabe</td>
+<td>Galerías, etiquetas, botones que se reparten</td>
+<td><code>Orientation</code>, <code>ItemWidth</code></td>
+</tr>
+<tr>
+<td><code>UniformGrid</code></td>
+<td>Celdas todas del mismo tamaño</td>
+<td>Teclados numéricos, tableros</td>
+<td><code>Rows</code>, <code>Columns</code></td>
+</tr>
+<tr>
+<td><code>Canvas</code></td>
+<td>Posición absoluta en píxeles</td>
+<td>Solo dibujos o juegos</td>
+<td><code>Canvas.Left</code>, <code>Canvas.Top</code></td>
+</tr>
+<tr>
+<td><code>Border</code></td>
+<td>No es un panel: envuelve a <strong>un</strong> hijo</td>
+<td>Dar borde, esquinas redondeadas o relleno</td>
+<td><code>BorderBrush</code>, <code>BorderThickness</code>, <code>CornerRadius</code>, <code>Padding</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="grid-tamanos-de-filas-y-columnas">Grid: tamaños de filas y columnas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Auto</code></td>
+<td>Lo justo para su contenido</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>El espacio que sobra</td>
+</tr>
+<tr>
+<td><code>2*</code></td>
+<td>El doble de lo que sobra que una <code>*</code></td>
+</tr>
+<tr>
+<td><code>150</code></td>
+<td>Tamaño fijo en píxeles independientes del dispositivo</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-xml">&lt;Grid RowDefinitions=&quot;Auto,*,Auto&quot; ColumnDefinitions=&quot;120,*&quot; Margin=&quot;10&quot;&gt;
+    &lt;TextBlock Grid.Row=&quot;0&quot; Grid.ColumnSpan=&quot;2&quot; Text=&quot;Registro&quot; FontSize=&quot;20&quot;/&gt;
+    &lt;TextBlock Grid.Row=&quot;1&quot; Grid.Column=&quot;0&quot; Text=&quot;Nombre:&quot;/&gt;
+    &lt;TextBox   Grid.Row=&quot;1&quot; Grid.Column=&quot;1&quot; x:Name=&quot;txtNombre&quot; VerticalAlignment=&quot;Top&quot;/&gt;
+    &lt;Button    Grid.Row=&quot;2&quot; Grid.Column=&quot;1&quot; Content=&quot;Guardar&quot; HorizontalAlignment=&quot;Right&quot;/&gt;
+&lt;/Grid&gt;
+</code></pre>
+<p>La forma corta <code>RowDefinitions="Auto,*,Auto"</code> existe desde .NET 9. Para poner <code>MinWidth</code> o <code>MaxWidth</code> en una columna hay que usar la forma larga (<code>&lt;Grid.ColumnDefinitions&gt;</code>), y mezclar las dos da el error <strong>MC3063</strong>.</p>
+<p><code>Grid.Row</code> es una <strong>propiedad adjunta</strong>: la escribe el hijo, pero la lee el <code>Grid</code>. Si un hijo no la tiene, vale 0. Dos hijos en la misma celda no dan error: se superponen, y se dibuja encima el último (o el de mayor <code>Panel.ZIndex</code>).</p>
+<h3 id="dockpanel-el-orden-importa">DockPanel: el orden importa</h3>
+<pre><code class="language-xml">&lt;DockPanel&gt;
+    &lt;Menu DockPanel.Dock=&quot;Top&quot;&gt;…&lt;/Menu&gt;
+    &lt;StatusBar DockPanel.Dock=&quot;Bottom&quot;&gt;…&lt;/StatusBar&gt;
+    &lt;ListBox DockPanel.Dock=&quot;Left&quot; Width=&quot;150&quot;/&gt;
+    &lt;TextBox/&gt;  &lt;!-- último hijo: rellena lo que queda --&gt;
+&lt;/DockPanel&gt;
+</code></pre>
+<p>El <code>DockPanel</code> coloca a cada hijo en el espacio que dejaron los anteriores. Si el <code>ListBox</code> fuese antes que el <code>Menu</code>, ocuparía toda la altura y el menú empezaría a su derecha.</p>
+<h3 id="margin-padding-y-alineacion">Margin, Padding y alineación</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué hace</th>
+<th>Formatos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Margin</code></td>
+<td>Espacio <strong>fuera</strong> del control</td>
+<td><code>"10"</code> · <code>"10,5"</code> (horizontal, vertical) · <code>"10,5,10,0"</code> (izquierda, arriba, derecha, abajo)</td>
+</tr>
+<tr>
+<td><code>Padding</code></td>
+<td>Espacio <strong>dentro</strong>, entre el borde y el contenido</td>
+<td>Igual que <code>Margin</code></td>
+</tr>
+<tr>
+<td><code>HorizontalAlignment</code></td>
+<td>Posición dentro del hueco disponible</td>
+<td><code>Left</code>, <code>Center</code>, <code>Right</code>, <code>Stretch</code> (por defecto)</td>
+</tr>
+<tr>
+<td><code>VerticalAlignment</code></td>
+<td>Igual en vertical</td>
+<td><code>Top</code>, <code>Center</code>, <code>Bottom</code>, <code>Stretch</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los paneles no tienen <code>Padding</code>, <code>Spacing</code> ni bordes. Para separar los hijos de un <code>StackPanel</code> se da <code>Margin</code> a los hijos (mejor con un estilo, ver Apuntes 6); para bordes se envuelve en un <code>Border</code>.</p>
+<p>Consejo: evita <code>Width</code> y <code>Height</code> fijos salvo en elementos pequeños. Una interfaz con <code>Auto</code>, <code>*</code> y márgenes se adapta sola al redimensionar la ventana.</p>
+<h2 id="apuntes-3-controles">Apuntes 3 · Controles</h2>
+<p>Lo primero que hay que saber de un control es <strong>dónde guarda su valor</strong>, porque no todos usan la misma propiedad. Esa es la propiedad que se lee y se escribe desde C#.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad de contenido</th>
+<th>Qué admite</th>
+<th>Controles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Text</code></td>
+<td>Solo texto</td>
+<td><code>TextBlock</code>, <code>TextBox</code></td>
+</tr>
+<tr>
+<td><code>Content</code></td>
+<td><strong>Un</strong> objeto cualquiera: texto, imagen o un panel con varias cosas</td>
+<td><code>Button</code>, <code>Label</code>, <code>CheckBox</code>, <code>RadioButton</code>, <code>Window</code>, <code>Border</code></td>
+</tr>
+<tr>
+<td><code>Items</code></td>
+<td>Una colección de elementos</td>
+<td><code>ComboBox</code>, <code>ListBox</code>, <code>Menu</code>, <code>StatusBar</code></td>
+</tr>
+<tr>
+<td><code>Children</code></td>
+<td>Una colección de controles</td>
+<td>Los paneles: <code>StackPanel</code>, <code>Grid</code>…</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="controles-de-texto">Controles de texto</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Para qué sirve</th>
+<th>Propiedades más usadas</th>
+<th>Desde C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextBlock</code></td>
+<td>Mostrar texto que el usuario no edita</td>
+<td><code>Text</code>, <code>FontSize</code>, <code>FontWeight</code>, <code>Foreground</code>, <code>TextWrapping</code></td>
+<td><code>lblResultado.Text = "Hola";</code></td>
+</tr>
+<tr>
+<td><code>Label</code></td>
+<td>Rótulo de un campo, con tecla de acceso</td>
+<td><code>Content</code>, <code>Target</code></td>
+<td><code>&lt;Label Content="_Nombre" Target="{Binding ElementName=txtNombre}"/&gt;</code>: Alt+N lleva al TextBox</td>
+</tr>
+<tr>
+<td><code>TextBox</code></td>
+<td>Escribir texto</td>
+<td><code>Text</code>, <code>MaxLength</code>, <code>IsReadOnly</code>, <code>AcceptsReturn</code>, <code>TextWrapping</code></td>
+<td><code>string nombre = txtNombre.Text;</code></td>
+</tr>
+<tr>
+<td><code>PasswordBox</code></td>
+<td>Escribir una contraseña oculta</td>
+<td><code>Password</code>, <code>PasswordChar</code></td>
+<td><code>pwd.Password</code> (no tiene <code>Text</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>TextBlock</code> frente a <code>Label</code>: para mostrar texto, <code>TextBlock</code> es más ligero. <code>Label</code> solo aporta algo cuando se quiere una tecla de acceso con <code>_</code>.</p>
+<h3 id="botones-y-seleccion">Botones y selección</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Para qué sirve</th>
+<th>Propiedades más usadas</th>
+<th>Evento principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Button</code></td>
+<td>Ejecutar una acción</td>
+<td><code>Content</code>, <code>IsEnabled</code>, <code>IsDefault</code> (Intro), <code>IsCancel</code> (Esc)</td>
+<td><code>Click</code></td>
+</tr>
+<tr>
+<td><code>CheckBox</code></td>
+<td>Activar o desactivar una opción</td>
+<td><code>Content</code>, <code>IsChecked</code></td>
+<td><code>Checked</code>, <code>Unchecked</code></td>
+</tr>
+<tr>
+<td><code>RadioButton</code></td>
+<td>Elegir una opción de un grupo</td>
+<td><code>Content</code>, <code>IsChecked</code>, <code>GroupName</code></td>
+<td><code>Checked</code></td>
+</tr>
+<tr>
+<td><code>ComboBox</code></td>
+<td>Elegir de una lista desplegable</td>
+<td><code>SelectedIndex</code>, <code>SelectedItem</code>, <code>IsEditable</code></td>
+<td><code>SelectionChanged</code></td>
+</tr>
+<tr>
+<td><code>ListBox</code></td>
+<td>Elegir de una lista visible</td>
+<td><code>SelectedIndex</code>, <code>SelectedItem</code>, <code>SelectionMode</code></td>
+<td><code>SelectionChanged</code></td>
+</tr>
+<tr>
+<td><code>Slider</code></td>
+<td>Elegir un número arrastrando</td>
+<td><code>Minimum</code>, <code>Maximum</code>, <code>Value</code>, <code>TickFrequency</code>, <code>IsSnapToTickEnabled</code></td>
+<td><code>ValueChanged</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-xml">&lt;StackPanel Margin=&quot;10&quot;&gt;
+    &lt;CheckBox x:Name=&quot;chkCondiciones&quot; Content=&quot;Acepto las condiciones&quot;/&gt;
+    &lt;RadioButton GroupName=&quot;Turno&quot; Content=&quot;Mañana&quot; IsChecked=&quot;True&quot;/&gt;
+    &lt;RadioButton GroupName=&quot;Turno&quot; Content=&quot;Tarde&quot;/&gt;
+    &lt;ComboBox x:Name=&quot;cmbCiclo&quot; SelectedIndex=&quot;0&quot;&gt;
+        &lt;ComboBoxItem Content=&quot;DAM&quot;/&gt;
+        &lt;ComboBoxItem Content=&quot;DAW&quot;/&gt;
+        &lt;ComboBoxItem Content=&quot;ASIR&quot;/&gt;
+    &lt;/ComboBox&gt;
+    &lt;Slider x:Name=&quot;sldEdad&quot; Minimum=&quot;16&quot; Maximum=&quot;65&quot; Value=&quot;18&quot; IsSnapToTickEnabled=&quot;True&quot; TickFrequency=&quot;1&quot;/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<pre><code class="language-csharp">// IsChecked es bool? (puede ser true, false o null): se compara con == true
+if (chkCondiciones.IsChecked == true) { … }
+
+// El elemento elegido es un ComboBoxItem: su texto está en Content
+var item = (ComboBoxItem)cmbCiclo.SelectedItem;
+string ciclo = item.Content.ToString();
+
+// Value es double: se convierte a int si hace falta
+int edad = (int)sldEdad.Value;
+</code></pre>
+<h3 id="otros-controles-vistos">Otros controles vistos</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Para qué sirve</th>
+<th>Propiedades más usadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Image</code></td>
+<td>Mostrar una imagen del proyecto</td>
+<td><code>Source</code>, <code>Stretch</code> (<code>Uniform</code> mantiene la proporción)</td>
+</tr>
+<tr>
+<td><code>Menu</code> y <code>MenuItem</code></td>
+<td>Barra de menú y sus opciones, que pueden anidarse</td>
+<td><code>Header</code> (<code>_Archivo</code> = Alt+A), <code>Click</code>, <code>InputGestureText</code></td>
+</tr>
+<tr>
+<td><code>Separator</code></td>
+<td>Línea entre opciones de menú</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>StatusBar</code> y <code>StatusBarItem</code></td>
+<td>Barra de estado en la parte inferior</td>
+<td><code>Content</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="propiedades-comunes-a-casi-todos">Propiedades comunes a casi todos</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsEnabled</code></td>
+<td><code>false</code> = se ve gris y no responde</td>
+</tr>
+<tr>
+<td><code>Visibility</code></td>
+<td><code>Visible</code>, <code>Hidden</code> (ocupa su sitio) o <code>Collapsed</code> (no ocupa sitio)</td>
+</tr>
+<tr>
+<td><code>ToolTip</code></td>
+<td>Texto que aparece al dejar el ratón encima</td>
+</tr>
+<tr>
+<td><code>Focus()</code></td>
+<td>Método: pone el cursor en el control (por ejemplo, en <code>Loaded</code>)</td>
+</tr>
+<tr>
+<td><code>Tag</code></td>
+<td>Hueco libre para guardar un dato propio, útil para distinguir botones</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para ver todos los controles funcionando, la aplicación WPF Gallery (ver <em><a href="bibliografia.html">Bibliografía</a></em>) es el mejor catálogo.</p>
+<h2 id="apuntes-4-eventos">Apuntes 4 · Eventos</h2>
+<p>Un evento conecta lo que hace el usuario con un método de C#. Hacen falta dos pasos: dar nombre al control con <code>x:Name</code> y asociar el evento a un método del code-behind.</p>
+<pre><code class="language-xml">&lt;TextBox x:Name=&quot;txtNombre&quot; KeyDown=&quot;TxtNombre_KeyDown&quot;/&gt;
+&lt;Button Content=&quot;Saludar&quot; Click=&quot;BtnSaludar_Click&quot;/&gt;
+&lt;TextBlock x:Name=&quot;lblResultado&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">private void BtnSaludar_Click(object sender, RoutedEventArgs e)
+{
+    lblResultado.Text = $&quot;¡Hola, {txtNombre.Text}!&quot;;
+}
+</code></pre>
+<ul>
+<li><code>sender</code>: el control que tiene el manejador (aquí, el botón).</li>
+<li><code>e</code>: la información del evento. Su tipo depende del evento.</li>
+<li>Al escribir <code>Click="</code> en Visual Studio aparece <em>Nuevo controlador de eventos</em>, que crea el método con la firma correcta.</li>
+</ul>
+<h3 id="eventos-mas-usados">Eventos más usados</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Control</th>
+<th>Cuándo salta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Click</code></td>
+<td><code>Button</code>, <code>MenuItem</code></td>
+<td>Al pulsar</td>
+</tr>
+<tr>
+<td><code>TextChanged</code></td>
+<td><code>TextBox</code></td>
+<td>Cada vez que cambia el texto, letra a letra</td>
+</tr>
+<tr>
+<td><code>KeyDown</code></td>
+<td>Cualquiera con el foco</td>
+<td>Al pulsar una tecla</td>
+</tr>
+<tr>
+<td><code>Checked</code>, <code>Unchecked</code></td>
+<td><code>CheckBox</code>, <code>RadioButton</code></td>
+<td>Al marcar o desmarcar</td>
+</tr>
+<tr>
+<td><code>SelectionChanged</code></td>
+<td><code>ComboBox</code>, <code>ListBox</code></td>
+<td>Al elegir otro elemento</td>
+</tr>
+<tr>
+<td><code>ValueChanged</code></td>
+<td><code>Slider</code></td>
+<td>Al mover la barra</td>
+</tr>
+<tr>
+<td><code>MouseEnter</code>, <code>MouseLeave</code></td>
+<td>Cualquiera</td>
+<td>Al entrar o salir el ratón</td>
+</tr>
+<tr>
+<td><code>Loaded</code></td>
+<td><code>Window</code></td>
+<td>Cuando la ventana ya está creada y visible: buen sitio para <code>Focus()</code></td>
+</tr>
+<tr>
+<td><code>Closing</code></td>
+<td><code>Window</code></td>
+<td>Antes de cerrarse; se puede cancelar</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cada-evento-trae-su-propio-tipo-de-e">Cada evento trae su propio tipo de <code>e</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Tipo de <code>e</code></th>
+<th>Qué trae de especial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Click</code></td>
+<td><code>RoutedEventArgs</code></td>
+<td>Lo básico: <code>e.Source</code>, <code>e.Handled</code></td>
+</tr>
+<tr>
+<td><code>KeyDown</code></td>
+<td><code>KeyEventArgs</code></td>
+<td>Qué tecla se pulsó: <code>e.Key</code></td>
+</tr>
+<tr>
+<td><code>TextChanged</code></td>
+<td><code>TextChangedEventArgs</code></td>
+<td>Qué cambios hubo en el texto</td>
+</tr>
+<tr>
+<td><code>MouseMove</code></td>
+<td><code>MouseEventArgs</code></td>
+<td>Dónde está el ratón: <code>e.GetPosition(this)</code></td>
+</tr>
+<tr>
+<td><code>Closing</code></td>
+<td><code>CancelEventArgs</code></td>
+<td><code>e.Cancel = true</code> impide el cierre</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-csharp">// using System.Windows.Input;
+private void TxtNombre_KeyDown(object sender, KeyEventArgs e)
+{
+    if (e.Key == Key.Enter) BtnSaludar_Click(sender, e);
+    else if (e.Key == Key.Escape) txtNombre.Clear();
+}
+</code></pre>
+<p>El botón que debe responder a Intro tiene una solución más sencilla: <code>IsDefault="True"</code>. Usa <code>KeyDown</code> cuando la tecla tenga un significado propio.</p>
+<h3 id="eventos-enrutados-un-manejador-para-muchos-controles">Eventos enrutados: un manejador para muchos controles</h3>
+<p>Casi todos los eventos de WPF <strong>suben por el árbol</strong>: primero los recibe el control pulsado, después su panel, después la ventana (<em>bubbling</em>). Por eso un solo manejador en el contenedor puede atender a todos sus botones:</p>
+<pre><code class="language-xml">&lt;UniformGrid Columns=&quot;3&quot; Button.Click=&quot;Teclado_Click&quot;&gt;
+    &lt;Button Content=&quot;1&quot;/&gt; &lt;Button Content=&quot;2&quot;/&gt; &lt;Button Content=&quot;3&quot;/&gt;
+&lt;/UniformGrid&gt;
+</code></pre>
+<pre><code class="language-csharp">private void Teclado_Click(object sender, RoutedEventArgs e)
+{
+    var boton = (Button)e.Source;   // el botón pulsado
+    txtPantalla.Text += boton.Content;
+    // sender es el UniformGrid, no el botón
+}
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad de <code>e</code></th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e.Source</code></td>
+<td>El control que originó el evento</td>
+</tr>
+<tr>
+<td><code>e.OriginalSource</code></td>
+<td>El elemento más interno que se tocó (por ejemplo, el <code>TextBlock</code> dentro del botón)</td>
+</tr>
+<tr>
+<td><code>e.Handled = true</code></td>
+<td>Detiene el evento: los de arriba ya no lo reciben</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los eventos que empiezan por <strong>Preview</strong> (<code>PreviewKeyDown</code>, <code>PreviewTextInput</code>) viajan al revés, de la ventana hacia el control (<em>tunneling</em>), y llegan antes. Sirven para filtrar:</p>
+<pre><code class="language-csharp">// Solo deja escribir dígitos
+private void TxtEdad_PreviewTextInput(object sender, TextCompositionEventArgs e)
+{
+    e.Handled = !char.IsDigit(e.Text, 0);
+}
+</code></pre>
+<p>Ojo: pegar con Ctrl+V o pulsar la barra espaciadora se salta este filtro. <strong>Filtrar no sustituye a validar</strong>: al usar el dato, compruébalo con <code>int.TryParse</code>.</p>
+<h3 id="suscribirse-desde-c-y-lambdas">Suscribirse desde C#: <code>+=</code> y lambdas</h3>
+<pre><code class="language-csharp">btnSalir.Click += BtnSalir_Click;                      // con un método
+btnAyuda.Click += (s, e) =&gt; MessageBox.Show(&quot;Ayuda&quot;);  // con una lambda
+</code></pre>
+<p>Es útil con controles creados por código. Trampa clásica al crearlos en un bucle:</p>
+<pre><code class="language-csharp">for (int i = 1; i &lt;= 5; i++)
+{
+    int numero = i;   // copia local: sin ella, todos mostrarían 6
+    var b = new Button { Content = $&quot;Botón {numero}&quot; };
+    b.Click += (s, e) =&gt; MessageBox.Show($&quot;Has pulsado el {numero}&quot;);
+    panelBotones.Children.Add(b);
+}
+</code></pre>
+<p>Buena práctica: los manejadores deben ser cortos. Si varios eventos hacen lo mismo (por ejemplo, activar un botón según varios campos), llama desde todos a un método común como <code>ActualizarBoton()</code>. Esa necesidad de que el botón “sepa solo” cuándo activarse es justo lo que resuelven los comandos de MVVM.</p>
+<h2 id="apuntes-5-ventanas-y-dialogos">Apuntes 5 · Ventanas y diálogos</h2>
+<p>Una ventana nueva se crea en el Explorador de soluciones: clic derecho en el <strong>proyecto</strong> &gt; <strong>Agregar</strong> &gt; <strong>Ventana (WPF)</strong>. Cada ventana es una clase, así que se abre creando un objeto.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Comportamiento</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ventana.Show()</code></td>
+<td>No modal: el usuario puede seguir usando la ventana principal</td>
+<td>Ventanas auxiliares, paneles de herramientas</td>
+</tr>
+<tr>
+<td><code>ventana.ShowDialog()</code></td>
+<td>Modal: bloquea la ventana principal hasta cerrarla y devuelve <code>bool?</code></td>
+<td>Formularios de alta, opciones, confirmaciones</td>
+</tr>
+<tr>
+<td><code>Close()</code></td>
+<td>Cierra la ventana actual</td>
+<td>Botón Salir, Aceptar o Cancelar</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-csharp">private void BtnNuevo_Click(object sender, RoutedEventArgs e)
+{
+    var ventana = new AltaWindow();
+    ventana.Owner = this;                 // se centra sobre la principal y se cierra con ella
+    if (ventana.ShowDialog() == true)     // en AltaWindow: DialogResult = true; al aceptar
+    {
+        lblEstado.Text = &quot;Registro guardado&quot;;
+    }
+}
+</code></pre>
+<h3 id="messagebox">MessageBox</h3>
+<pre><code class="language-csharp">MessageBox.Show(&quot;Datos guardados&quot;);
+
+var r = MessageBox.Show(&quot;¿Seguro que quieres salir?&quot;, &quot;Salir&quot;,
+                        MessageBoxButton.YesNo, MessageBoxImage.Question);
+if (r == MessageBoxResult.Yes) Close();
+</code></pre>
+<h3 id="confirmar-antes-de-cerrar">Confirmar antes de cerrar</h3>
+<p>Si la confirmación se pone en el botón Salir, la X de la ventana se la salta. Hay que ponerla en el evento <code>Closing</code>, que salta se cierre como se cierre:</p>
+<pre><code class="language-xml">&lt;Window ... Closing=&quot;Window_Closing&quot;&gt;
+</code></pre>
+<pre><code class="language-csharp">// using System.ComponentModel;
+private void Window_Closing(object sender, CancelEventArgs e)
+{
+    var r = MessageBox.Show(&quot;¿Salir sin guardar?&quot;, &quot;Salir&quot;, MessageBoxButton.YesNo);
+    if (r == MessageBoxResult.No) e.Cancel = true;   // aquí e devuelve información a WPF
+}
+</code></pre>
+<p>Así el botón Salir solo tiene que llamar a <code>Close()</code>.</p>
+<h2 id="apuntes-6-recursos-y-estilos">Apuntes 6 · Recursos y estilos</h2>
+<p>Los recursos y los estilos evitan repetir valores. Si el color corporativo aparece en 20 controles, se define una vez y cambiarlo es cambiar una línea.</p>
+<h3 id="recursos">Recursos</h3>
+<p>Un recurso es un objeto guardado con un nombre (<code>x:Key</code>) para reutilizarlo:</p>
+<pre><code class="language-xml">&lt;Window.Resources&gt;
+    &lt;SolidColorBrush x:Key=&quot;ColorPrincipal&quot; Color=&quot;#2B579A&quot;/&gt;
+    &lt;sys:Double x:Key=&quot;TamañoTitulo&quot;&gt;20&lt;/sys:Double&gt;  &lt;!-- xmlns:sys=&quot;clr-namespace:System;assembly=mscorlib&quot; --&gt;
+&lt;/Window.Resources&gt;
+
+&lt;TextBlock Text=&quot;Título&quot; Foreground=&quot;{StaticResource ColorPrincipal}&quot;
+           FontSize=&quot;{StaticResource TamañoTitulo}&quot;/&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dónde se define</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Button.Resources&gt;</code> o <code>&lt;StackPanel.Resources&gt;</code></td>
+<td>Ese control y sus hijos</td>
+</tr>
+<tr>
+<td><code>&lt;Window.Resources&gt;</code></td>
+<td>Toda la ventana</td>
+</tr>
+<tr>
+<td><code>&lt;Application.Resources&gt;</code> en <code>App.xaml</code></td>
+<td>Toda la aplicación</td>
+</tr>
+</tbody>
+</table></div>
+<p>WPF busca el recurso desde el control hacia arriba hasta <code>App.xaml</code>. Si no lo encuentra, da error al ejecutar.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extensión</th>
+<th>Cuándo lee el valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{StaticResource}</code></td>
+<td>Una vez, al cargar</td>
+<td>Lo normal: más rápido</td>
+</tr>
+<tr>
+<td><code>{DynamicResource}</code></td>
+<td>Cada vez que el recurso cambia</td>
+<td>Temas claro/oscuro que cambian en ejecución</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-csharp">// Solo afecta a los controles que usan DynamicResource
+Application.Current.Resources[&quot;ColorPrincipal&quot;] = Brushes.DarkGreen;
+</code></pre>
+<h3 id="estilos">Estilos</h3>
+<p>Un estilo agrupa varios <code>Setter</code> (propiedad + valor) para aplicarlos juntos.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Cómo se escribe</th>
+<th>A quién se aplica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implícito</td>
+<td><code>TargetType</code> <strong>sin</strong> <code>x:Key</code></td>
+<td>A todos los controles de ese tipo dentro de su alcance</td>
+</tr>
+<tr>
+<td>Explícito</td>
+<td><code>TargetType</code> <strong>con</strong> <code>x:Key</code></td>
+<td>Solo a los que lo piden con <code>Style="{StaticResource …}"</code></td>
+</tr>
+<tr>
+<td>Heredado</td>
+<td><code>BasedOn="{StaticResource …}"</code></td>
+<td>Copia otro estilo y añade o cambia setters</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-xml">&lt;Window.Resources&gt;
+    &lt;!-- Implícito: separa todos los controles del StackPanel --&gt;
+    &lt;Style TargetType=&quot;Button&quot;&gt;
+        &lt;Setter Property=&quot;Margin&quot; Value=&quot;0,0,0,8&quot;/&gt;
+        &lt;Setter Property=&quot;Padding&quot; Value=&quot;10,4&quot;/&gt;
+    &lt;/Style&gt;
+
+    &lt;!-- Explícito y heredado --&gt;
+    &lt;Style x:Key=&quot;BotonPrincipal&quot; TargetType=&quot;Button&quot;
+           BasedOn=&quot;{StaticResource {x:Type Button}}&quot;&gt;
+        &lt;Setter Property=&quot;Background&quot; Value=&quot;{StaticResource ColorPrincipal}&quot;/&gt;
+        &lt;Setter Property=&quot;Foreground&quot; Value=&quot;White&quot;/&gt;
+    &lt;/Style&gt;
+&lt;/Window.Resources&gt;
+
+&lt;Button Content=&quot;Cancelar&quot;/&gt;
+&lt;Button Content=&quot;Guardar&quot; Style=&quot;{StaticResource BotonPrincipal}&quot;/&gt;
+</code></pre>
+<p>Cuidado: un estilo explícito <strong>sustituye</strong> al implícito, no se suma. Por eso <code>BotonPrincipal</code> hereda del implícito con <code>BasedOn="{StaticResource {x:Type Button}}"</code>.</p>
+<p><strong>¿Quién gana?</strong> Un valor escrito en el propio control (<code>Margin="20"</code>) gana al del estilo. Si un setter “no funciona”, busca si el control lo sobrescribe.</p>
+<h3 id="triggers-cambiar-el-aspecto-segun-el-estado">Triggers: cambiar el aspecto según el estado</h3>
+<pre><code class="language-xml">&lt;Style TargetType=&quot;TextBox&quot;&gt;
+    &lt;Setter Property=&quot;BorderBrush&quot; Value=&quot;Gray&quot;/&gt;
+    &lt;Style.Triggers&gt;
+        &lt;Trigger Property=&quot;IsKeyboardFocused&quot; Value=&quot;True&quot;&gt;
+            &lt;Setter Property=&quot;BorderBrush&quot; Value=&quot;{StaticResource ColorPrincipal}&quot;/&gt;
+        &lt;/Trigger&gt;
+    &lt;/Style.Triggers&gt;
+&lt;/Style&gt;
+</code></pre>
+<p>Cuando deja de cumplirse la condición, el valor vuelve solo; no hace falta código. Algunos estados (como el fondo de un <code>Button</code> con el ratón encima) los controla la plantilla interna del control y un trigger de estilo no basta: se verán con las plantillas.</p>
+<h3 id="diccionarios-de-recursos">Diccionarios de recursos</h3>
+<p>Cuando hay muchos estilos, se sacan a un archivo aparte (<em>Agregar &gt; Diccionario de recursos (WPF)</em>), por ejemplo <code>Estilos.xaml</code>, y se enlaza en <code>App.xaml</code>:</p>
+<pre><code class="language-xml">&lt;Application.Resources&gt;
+    &lt;ResourceDictionary&gt;
+        &lt;ResourceDictionary.MergedDictionaries&gt;
+            &lt;ResourceDictionary Source=&quot;Estilos.xaml&quot;/&gt;
+        &lt;/ResourceDictionary.MergedDictionaries&gt;
+    &lt;/ResourceDictionary&gt;
+&lt;/Application.Resources&gt;
+</code></pre>
+<p>Buena práctica: ningún control debería tener colores, fuentes o márgenes escritos a mano. Todo sale de recursos y estilos, igual que una web saca su aspecto a un CSS.</p>
+    <nav class="pager"><a class="prev" href="index.html">← Inicio</a><a class="next" href="xaml.html">Referencia XAML →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#apuntes-1-xaml">Apuntes 1 · XAML</a><ul><li><a href="#las-reglas-basicas">Las reglas básicas</a></li><li><a href="#propiedad-como-elemento">Propiedad como elemento</a></li><li><a href="#que-pasa-al-compilar-y-al-ejecutar">Qué pasa al compilar y al ejecutar</a></li></ul></li><li><a href="#apuntes-2-contenedores">Apuntes 2 · Contenedores</a><ul><li><a href="#grid-tamanos-de-filas-y-columnas">Grid: tamaños de filas y columnas</a></li><li><a href="#dockpanel-el-orden-importa">DockPanel: el orden importa</a></li><li><a href="#margin-padding-y-alineacion">Margin, Padding y alineación</a></li></ul></li><li><a href="#apuntes-3-controles">Apuntes 3 · Controles</a><ul><li><a href="#controles-de-texto">Controles de texto</a></li><li><a href="#botones-y-seleccion">Botones y selección</a></li><li><a href="#otros-controles-vistos">Otros controles vistos</a></li><li><a href="#propiedades-comunes-a-casi-todos">Propiedades comunes a casi todos</a></li></ul></li><li><a href="#apuntes-4-eventos">Apuntes 4 · Eventos</a><ul><li><a href="#eventos-mas-usados">Eventos más usados</a></li><li><a href="#cada-evento-trae-su-propio-tipo-de-e">Cada evento trae su propio tipo de e</a></li><li><a href="#eventos-enrutados-un-manejador-para-muchos-controles">Eventos enrutados: un manejador para muchos controles</a></li><li><a href="#suscribirse-desde-c-y-lambdas">Suscribirse desde C#: += y lambdas</a></li></ul></li><li><a href="#apuntes-5-ventanas-y-dialogos">Apuntes 5 · Ventanas y diálogos</a><ul><li><a href="#messagebox">MessageBox</a></li><li><a href="#confirmar-antes-de-cerrar">Confirmar antes de cerrar</a></li></ul></li><li><a href="#apuntes-6-recursos-y-estilos">Apuntes 6 · Recursos y estilos</a><ul><li><a href="#recursos">Recursos</a></li><li><a href="#estilos">Estilos</a></li><li><a href="#triggers-cambiar-el-aspecto-segun-el-estado">Triggers: cambiar el aspecto según el estado</a></li><li><a href="#diccionarios-de-recursos">Diccionarios de recursos</a></li></ul></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

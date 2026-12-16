@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencia C# · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group open"><a href="csharp.html" class="active">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    
+    <h1>Referencia C#</h1>
+    <p>Aquí está todo lo que se escribe en el archivo <code>.xaml.cs</code> (el code-behind): cómo leer y cambiar controles, los métodos que se usan, los eventos y los tipos de .NET que aparecen al programar la interfaz.</p>
+<h2 id="xaml-y-c-la-misma-cosa-escrita-de-dos-formas">XAML y C#: la misma cosa escrita de dos formas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>En XAML</th>
+<th>En C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Button x:Name="btn"/&gt;</code></td>
+<td><code>var btn = new Button();</code></td>
+</tr>
+<tr>
+<td><code>Content="Aceptar"</code></td>
+<td><code>btn.Content = "Aceptar";</code></td>
+</tr>
+<tr>
+<td><code>Width="100"</code></td>
+<td><code>btn.Width = 100;</code></td>
+</tr>
+<tr>
+<td><code>Background="Red"</code></td>
+<td><code>btn.Background = Brushes.Red;</code></td>
+</tr>
+<tr>
+<td><code>Margin="10,5"</code></td>
+<td><code>btn.Margin = new Thickness(10, 5, 10, 5);</code></td>
+</tr>
+<tr>
+<td><code>Visibility="Collapsed"</code></td>
+<td><code>btn.Visibility = Visibility.Collapsed;</code></td>
+</tr>
+<tr>
+<td><code>Grid.Row="1"</code></td>
+<td><code>Grid.SetRow(btn, 1);</code></td>
+</tr>
+<tr>
+<td><code>Click="Btn_Click"</code></td>
+<td><code>btn.Click += Btn_Click;</code></td>
+</tr>
+<tr>
+<td><code>Style="{StaticResource Clave}"</code></td>
+<td><code>btn.Style = (Style)FindResource("Clave");</code></td>
+</tr>
+<tr>
+<td>Anidar dentro de <code>panel</code></td>
+<td><code>panel.Children.Add(btn);</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Regla: en XAML todo es texto y WPF lo convierte. En C# hay que dar el <strong>tipo correcto</strong> (<code>double</code>, <code>Brush</code>, <code>Thickness</code>, un valor de enumeración…).</p>
+<h2 id="usings-habituales">Usings habituales</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Using</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>System.Windows</code></td>
+<td><code>MessageBox</code>, <code>Visibility</code>, <code>Thickness</code>, <code>RoutedEventArgs</code></td>
+</tr>
+<tr>
+<td><code>System.Windows.Controls</code></td>
+<td>Todos los controles (<code>Button</code>, <code>TextBox</code>…)</td>
+</tr>
+<tr>
+<td><code>System.Windows.Media</code></td>
+<td><code>Brushes</code>, <code>SolidColorBrush</code>, <code>Color</code></td>
+</tr>
+<tr>
+<td><code>System.Windows.Input</code></td>
+<td><code>Key</code>, <code>KeyEventArgs</code>, <code>Cursors</code>, <code>Keyboard</code></td>
+</tr>
+<tr>
+<td><code>System.ComponentModel</code></td>
+<td><code>CancelEventArgs</code> (evento <code>Closing</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Visual Studio los suele añadir solo; si un tipo sale subrayado en rojo, Ctrl+. propone el <code>using</code> que falta.</p>
+    <nav class="pager"><a class="prev" href="xaml-estilos.html">← Recursos y estilos</a><a class="next" href="cs-codebehind.html">Code-behind y propiedades →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#xaml-y-c-la-misma-cosa-escrita-de-dos-formas">XAML y C#: la misma cosa escrita de dos formas</a></li><li><a href="#usings-habituales">Usings habituales</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

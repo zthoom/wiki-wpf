@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sintaxis especial · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group open"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html" class="active">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="xaml.html">Referencia XAML</a> › Sintaxis especial</p>
+    <h1>Sintaxis especial</h1>
+    <p>Las formas de escribir XAML que van más allá de <code>Etiqueta Atributo="valor"</code>.</p>
+<h2 id="el-espacio-de-nombres-x">El espacio de nombres x:</h2>
+<p>Directivas del propio lenguaje XAML, no de ningún control. Se reconocen por el prefijo <code>x:</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Para qué</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x:Name</code></td>
+<td>Nombre del control para usarlo desde C#</td>
+<td><code>&lt;TextBox x:Name="txtNombre"/&gt;</code></td>
+</tr>
+<tr>
+<td><code>x:Key</code></td>
+<td>Nombre de un recurso o estilo</td>
+<td><code>&lt;SolidColorBrush x:Key="ColorPrincipal" Color="Navy"/&gt;</code></td>
+</tr>
+<tr>
+<td><code>x:Class</code></td>
+<td>Clase de C# que acompaña al XAML</td>
+<td><code>&lt;Window x:Class="MiApp.MainWindow"&gt;</code></td>
+</tr>
+<tr>
+<td><code>x:Type</code></td>
+<td>Referirse a un tipo (clase)</td>
+<td><code>BasedOn="{StaticResource {x:Type Button}}"</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="xname">x:Name</h3>
+<pre><code class="language-xml">&lt;TextBox x:Name=&quot;txtNombre&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">txtNombre.Text = &quot;Ana&quot;;   // el campo existe sin declararlo
+</code></pre>
+<p class="callout"><strong>Atención:</strong> solo pon <code>x:Name</code> a los controles que uses desde C#. Debe ser único en la ventana y seguir las reglas de nombres de C# (sin espacios ni tildes).</p>
+<h2 id="propiedades-adjuntas">Propiedades adjuntas</h2>
+<p>Propiedades que <strong>define un panel</strong> pero <strong>escribe el hijo</strong>: el hijo le dice al panel cómo colocarlo.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;‹Control› ‹Panel›.‹Propiedad›=&quot;‹valor›&quot;/&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad adjunta</th>
+<th>Panel</th>
+<th>Ejemplo XAML</th>
+<th>Equivalente C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Grid.Row</code>, <code>Grid.Column</code></td>
+<td><code>Grid</code></td>
+<td><code>Grid.Row="1"</code></td>
+<td><code>Grid.SetRow(btn, 1);</code></td>
+</tr>
+<tr>
+<td><code>Grid.RowSpan</code>, <code>Grid.ColumnSpan</code></td>
+<td><code>Grid</code></td>
+<td><code>Grid.ColumnSpan="2"</code></td>
+<td><code>Grid.SetColumnSpan(btn, 2);</code></td>
+</tr>
+<tr>
+<td><code>DockPanel.Dock</code></td>
+<td><code>DockPanel</code></td>
+<td><code>DockPanel.Dock="Top"</code></td>
+<td><code>DockPanel.SetDock(menu, Dock.Top);</code></td>
+</tr>
+<tr>
+<td><code>Canvas.Left</code>, <code>Canvas.Top</code></td>
+<td><code>Canvas</code></td>
+<td><code>Canvas.Left="50"</code></td>
+<td><code>Canvas.SetLeft(img, 50);</code></td>
+</tr>
+<tr>
+<td><code>Panel.ZIndex</code></td>
+<td>Cualquier panel</td>
+<td><code>Panel.ZIndex="1"</code></td>
+<td><code>Panel.SetZIndex(btn, 1);</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> si el control no está dentro de ese panel, la propiedad se ignora sin dar error.</p>
+<h2 id="propiedad-como-elemento">Propiedad como elemento</h2>
+<p>Cuando el valor no cabe en un texto (un degradado, un menú contextual, un panel), la propiedad se escribe como etiqueta hija.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;‹Control›&gt;
+    &lt;‹Control›.‹Propiedad›&gt;
+        ‹objeto valor›
+    &lt;/‹Control›.‹Propiedad›&gt;
+&lt;/‹Control›&gt;
+</code></pre>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;TextBox&gt;
+    &lt;TextBox.ContextMenu&gt;
+        &lt;ContextMenu&gt;
+            &lt;MenuItem Header=&quot;Borrar&quot; Click=&quot;Borrar_Click&quot;/&gt;
+        &lt;/ContextMenu&gt;
+    &lt;/TextBox.ContextMenu&gt;
+&lt;/TextBox&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> una propiedad no puede darse dos veces (como atributo y como elemento).</p>
+<h2 id="propiedad-de-contenido">Propiedad de contenido</h2>
+<p>Lo que se escribe entre la etiqueta de apertura y la de cierre va a la propiedad de contenido del control, sin nombrarla.</p>
+<pre><code class="language-xml">&lt;Button&gt;Aceptar&lt;/Button&gt;              &lt;!-- igual que Content=&quot;Aceptar&quot; --&gt;
+&lt;TextBlock&gt;Hola&lt;/TextBlock&gt;           &lt;!-- igual que Text=&quot;Hola&quot; --&gt;
+&lt;StackPanel&gt;&lt;Button/&gt;&lt;/StackPanel&gt;    &lt;!-- se añade a Children --&gt;
+</code></pre>
+<h2 id="extensiones-de-marcado-las-llaves">Extensiones de marcado: las llaves { }</h2>
+<p>Un valor entre llaves no es un texto: es una instrucción que WPF resuelve al cargar.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extensión</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{StaticResource clave}</code></td>
+<td>Usa un recurso, una sola vez al cargar</td>
+<td><code>Foreground="{StaticResource ColorPrincipal}"</code></td>
+</tr>
+<tr>
+<td><code>{DynamicResource clave}</code></td>
+<td>Usa un recurso y se actualiza si cambia</td>
+<td><code>Background="{DynamicResource FondoTema}"</code></td>
+</tr>
+<tr>
+<td><code>{x:Type Clase}</code></td>
+<td>Se refiere a un tipo</td>
+<td><code>TargetType="{x:Type Button}"</code></td>
+</tr>
+<tr>
+<td><code>{Binding …}</code></td>
+<td>Enlaza con un dato (próximo tema)</td>
+<td><code>Target="{Binding ElementName=txtNombre}"</code></td>
+</tr>
+<tr>
+<td><code>{x:Null}</code></td>
+<td>El valor <code>null</code></td>
+<td><code>Background="{x:Null}"</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="eventos-como-atributo">Eventos como atributo</h2>
+<p>Un atributo con el nombre de un evento indica qué método del code-behind se ejecuta.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;‹Control› ‹Evento›=&quot;‹NombreMetodo›&quot;/&gt;
+</code></pre>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;Button Content=&quot;Guardar&quot; Click=&quot;BtnGuardar_Click&quot;/&gt;
+&lt;StackPanel Button.Click=&quot;Botones_Click&quot;&gt;…&lt;/StackPanel&gt;   &lt;!-- evento enrutado en el contenedor --&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> el método debe existir en el <code>.xaml.cs</code> con la firma correcta. Ver <a href="cs-eventos.html">Referencia C# › Eventos</a>.</p>
+<h2 id="comentarios">Comentarios</h2>
+<pre><code class="language-xml">&lt;!-- Esto es un comentario en XAML --&gt;
+</code></pre>
+    <nav class="pager"><a class="prev" href="xaml-propiedades.html">← Atributos y propiedades</a><a class="next" href="xaml-estilos.html">Recursos y estilos →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#el-espacio-de-nombres-x">El espacio de nombres x:</a><ul><li><a href="#xname">x:Name</a></li></ul></li><li><a href="#propiedades-adjuntas">Propiedades adjuntas</a></li><li><a href="#propiedad-como-elemento">Propiedad como elemento</a></li><li><a href="#propiedad-de-contenido">Propiedad de contenido</a></li><li><a href="#extensiones-de-marcado-las-llaves">Extensiones de marcado: las llaves { }</a></li><li><a href="#eventos-como-atributo">Eventos como atributo</a></li><li><a href="#comentarios">Comentarios</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

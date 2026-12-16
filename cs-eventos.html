@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group open"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html" class="active">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="csharp.html">Referencia C#</a> › Eventos</p>
+    <h1>Eventos</h1>
+    <h2 id="firma-de-un-manejador">Firma de un manejador</h2>
+<p>Todo manejador de eventos tiene la misma forma: no devuelve nada y recibe dos parámetros.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-csharp">private void ‹Control›_‹Evento›(object sender, ‹TipoEventArgs› e)
+{
+    …
+}
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sender</code></td>
+<td>El control donde está puesto el manejador. Es <code>object</code>: para usarlo hay que convertirlo, <code>var b = (Button)sender;</code></td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>Datos del evento. Su tipo cambia según el evento</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formas-de-conectar-un-evento">Formas de conectar un evento</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Código</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>En XAML</td>
+<td><code>&lt;Button Click="BtnGuardar_Click"/&gt;</code></td>
+<td>Lo normal para controles del XAML</td>
+</tr>
+<tr>
+<td>Con <code>+=</code> y un método</td>
+<td><code>btnGuardar.Click += BtnGuardar_Click;</code></td>
+<td>Controles creados por código</td>
+</tr>
+<tr>
+<td>Con <code>+=</code> y una lambda</td>
+<td><code>btn.Click += (s, e) =&gt; MessageBox.Show("Hola");</code></td>
+<td>Acciones de una línea</td>
+</tr>
+<tr>
+<td>Quitarlo</td>
+<td><code>btnGuardar.Click -= BtnGuardar_Click;</code></td>
+<td>Dejar de escuchar</td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> si conectas el mismo evento en XAML y con <code>+=</code>, el método se ejecutará dos veces.</p>
+<h2 id="eventos-por-control">Eventos por control</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Control</th>
+<th>Tipo de <code>e</code></th>
+<th>Cuándo salta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Click</code></td>
+<td><code>Button</code>, <code>MenuItem</code>, <code>CheckBox</code></td>
+<td><code>RoutedEventArgs</code></td>
+<td>Al pulsar</td>
+</tr>
+<tr>
+<td><code>TextChanged</code></td>
+<td><code>TextBox</code></td>
+<td><code>TextChangedEventArgs</code></td>
+<td>Cada cambio del texto</td>
+</tr>
+<tr>
+<td><code>PasswordChanged</code></td>
+<td><code>PasswordBox</code></td>
+<td><code>RoutedEventArgs</code></td>
+<td>Cada cambio de la contraseña</td>
+</tr>
+<tr>
+<td><code>Checked</code>, <code>Unchecked</code></td>
+<td><code>CheckBox</code>, <code>RadioButton</code></td>
+<td><code>RoutedEventArgs</code></td>
+<td>Al marcar o desmarcar</td>
+</tr>
+<tr>
+<td><code>SelectionChanged</code></td>
+<td><code>ComboBox</code>, <code>ListBox</code></td>
+<td><code>SelectionChangedEventArgs</code></td>
+<td>Al cambiar la selección</td>
+</tr>
+<tr>
+<td><code>ValueChanged</code></td>
+<td><code>Slider</code></td>
+<td><code>RoutedPropertyChangedEventArgs&lt;double&gt;</code></td>
+<td>Al mover la barra (<code>e.NewValue</code>, <code>e.OldValue</code>)</td>
+</tr>
+<tr>
+<td><code>KeyDown</code>, <code>KeyUp</code></td>
+<td>Control con el foco</td>
+<td><code>KeyEventArgs</code></td>
+<td>Al pulsar o soltar una tecla</td>
+</tr>
+<tr>
+<td><code>PreviewTextInput</code></td>
+<td><code>TextBox</code></td>
+<td><code>TextCompositionEventArgs</code></td>
+<td>Antes de escribir un carácter</td>
+</tr>
+<tr>
+<td><code>GotFocus</code>, <code>LostFocus</code></td>
+<td>Cualquiera</td>
+<td><code>RoutedEventArgs</code></td>
+<td>Al entrar o salir el foco</td>
+</tr>
+<tr>
+<td><code>MouseEnter</code>, <code>MouseLeave</code></td>
+<td>Cualquiera</td>
+<td><code>MouseEventArgs</code></td>
+<td>Al entrar o salir el ratón</td>
+</tr>
+<tr>
+<td><code>MouseDoubleClick</code></td>
+<td><code>Control</code> (p. ej. <code>ListBox</code>)</td>
+<td><code>MouseButtonEventArgs</code></td>
+<td>Doble clic</td>
+</tr>
+<tr>
+<td><code>Loaded</code></td>
+<td><code>Window</code>, cualquiera</td>
+<td><code>RoutedEventArgs</code></td>
+<td>Cuando ya está creado y visible</td>
+</tr>
+<tr>
+<td><code>Closing</code></td>
+<td><code>Window</code></td>
+<td><code>CancelEventArgs</code></td>
+<td>Antes de cerrar; se puede cancelar</td>
+</tr>
+<tr>
+<td><code>Closed</code></td>
+<td><code>Window</code></td>
+<td><code>EventArgs</code></td>
+<td>Después de cerrar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="propiedades-de-e">Propiedades de e</h2>
+<h3 id="esource-y-eoriginalsource">e.Source y e.OriginalSource</h3>
+<pre><code class="language-csharp">var boton = (Button)e.Source;        // el control que lanzó el evento
+var tocado = e.OriginalSource;       // el elemento más interno (p. ej. el TextBlock dentro del botón)
+</code></pre>
+<p class="callout"><strong>Atención:</strong> con el manejador en un contenedor (<code>Button.Click="…"</code> en un <code>StackPanel</code>), <code>sender</code> es el panel y <code>e.Source</code> el botón.</p>
+<h3 id="ehandled">e.Handled</h3>
+<p>Marca el evento como resuelto: deja de propagarse por el árbol.</p>
+<pre><code class="language-csharp">private void TxtEdad_PreviewTextInput(object sender, TextCompositionEventArgs e)
+{
+    e.Handled = !char.IsDigit(e.Text, 0);   // si no es dígito, se descarta
+}
+</code></pre>
+<h3 id="ekey">e.Key</h3>
+<p>La tecla pulsada, en eventos de teclado. Necesita <code>using System.Windows.Input;</code>.</p>
+<pre><code class="language-csharp">private void Txt_KeyDown(object sender, KeyEventArgs e)
+{
+    if (e.Key == Key.Enter) Buscar();
+    if (e.Key == Key.Escape) txtBuscar.Clear();
+    if (e.Key == Key.S &amp;&amp; Keyboard.Modifiers == ModifierKeys.Control) Guardar();   // Ctrl+S
+}
+</code></pre>
+<p class="callout"><strong>Atención:</strong> algunas teclas (Tab, flechas en ciertos controles) no llegan a <code>KeyDown</code> porque las usa el control; en ese caso usa <code>PreviewKeyDown</code>.</p>
+<h3 id="ecancel">e.Cancel</h3>
+<p>En <code>Closing</code>, impide que la ventana se cierre. Necesita <code>using System.ComponentModel;</code>.</p>
+<pre><code class="language-csharp">private void Window_Closing(object sender, CancelEventArgs e)
+{
+    if (MessageBox.Show(&quot;¿Salir?&quot;, &quot;Salir&quot;, MessageBoxButton.YesNo) == MessageBoxResult.No)
+        e.Cancel = true;
+}
+</code></pre>
+<h3 id="egetposition">e.GetPosition()</h3>
+<p>En eventos de ratón, la posición respecto a un elemento.</p>
+<pre><code class="language-csharp">private void Canvas_MouseMove(object sender, MouseEventArgs e)
+{
+    Point p = e.GetPosition(miCanvas);
+    lblPosicion.Text = $&quot;X: {p.X:F0}  Y: {p.Y:F0}&quot;;
+}
+</code></pre>
+<h2 id="eventos-enrutados">Eventos enrutados</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Dirección</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bubbling (burbuja)</td>
+<td>Del control hacia la ventana</td>
+<td><code>Click</code>, <code>KeyDown</code>, <code>TextChanged</code></td>
+</tr>
+<tr>
+<td>Tunneling (túnel)</td>
+<td>De la ventana hacia el control; llegan antes</td>
+<td><code>PreviewKeyDown</code>, <code>PreviewTextInput</code>, <code>PreviewMouseDown</code></td>
+</tr>
+<tr>
+<td>Directo</td>
+<td>Solo en el control</td>
+<td><code>MouseEnter</code>, <code>MouseLeave</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ejemplo: un manejador para varios botones</strong></p>
+<pre><code class="language-xml">&lt;StackPanel Button.Click=&quot;Operacion_Click&quot;&gt;
+    &lt;Button Content=&quot;+&quot; Tag=&quot;suma&quot;/&gt;
+    &lt;Button Content=&quot;-&quot; Tag=&quot;resta&quot;/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<pre><code class="language-csharp">private void Operacion_Click(object sender, RoutedEventArgs e)
+{
+    var b = (Button)e.Source;
+    switch ((string)b.Tag)
+    {
+        case &quot;suma&quot;:  … break;
+        case &quot;resta&quot;: … break;
+    }
+}
+</code></pre>
+<h2 id="lambdas-en-bucles">Lambdas en bucles</h2>
+<pre><code class="language-csharp">for (int i = 1; i &lt;= 5; i++)
+{
+    int numero = i;   // copia local obligatoria
+    var b = new Button { Content = numero };
+    b.Click += (s, e) =&gt; MessageBox.Show($&quot;Has pulsado el {numero}&quot;);
+    panel.Children.Add(b);
+}
+</code></pre>
+<p class="callout"><strong>Atención:</strong> sin la copia <code>numero</code>, todas las lambdas comparten la misma <code>i</code> y al pulsar cualquier botón se muestra 6.</p>
+    <nav class="pager"><a class="prev" href="cs-metodos.html">← Métodos</a><a class="next" href="cs-tipos.html">Tipos y clases útiles →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#firma-de-un-manejador">Firma de un manejador</a></li><li><a href="#formas-de-conectar-un-evento">Formas de conectar un evento</a></li><li><a href="#eventos-por-control">Eventos por control</a></li><li><a href="#propiedades-de-e">Propiedades de e</a><ul><li><a href="#esource-y-eoriginalsource">e.Source y e.OriginalSource</a></li><li><a href="#ehandled">e.Handled</a></li><li><a href="#ekey">e.Key</a></li><li><a href="#ecancel">e.Cancel</a></li><li><a href="#egetposition">e.GetPosition()</a></li></ul></li><li><a href="#eventos-enrutados">Eventos enrutados</a></li><li><a href="#lambdas-en-bucles">Lambdas en bucles</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

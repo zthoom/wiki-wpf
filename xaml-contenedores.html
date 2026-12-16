@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventana y contenedores · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group open"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html" class="active">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="xaml.html">Referencia XAML</a> › Ventana y contenedores</p>
+    <h1>Ventana y contenedores</h1>
+    <p>Los contenedores (paneles) deciden dónde se coloca cada control. Una ventana solo admite un hijo, así que casi siempre ese hijo es un panel.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Coloca a sus hijos…</th>
+<th>Úsalo para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Window</code></td>
+<td>— (un solo hijo)</td>
+<td>La ventana</td>
+</tr>
+<tr>
+<td><code>StackPanel</code></td>
+<td>Uno tras otro</td>
+<td>Formularios simples, barras de botones</td>
+</tr>
+<tr>
+<td><code>Grid</code></td>
+<td>En filas y columnas</td>
+<td>La estructura de casi cualquier ventana</td>
+</tr>
+<tr>
+<td><code>DockPanel</code></td>
+<td>Pegados a los bordes</td>
+<td>Menú arriba, estado abajo, contenido en medio</td>
+</tr>
+<tr>
+<td><code>WrapPanel</code></td>
+<td>En fila, saltando de línea</td>
+<td>Galerías, etiquetas</td>
+</tr>
+<tr>
+<td><code>UniformGrid</code></td>
+<td>En celdas iguales</td>
+<td>Teclados, tableros</td>
+</tr>
+<tr>
+<td><code>Canvas</code></td>
+<td>En coordenadas fijas</td>
+<td>Dibujos y juegos</td>
+</tr>
+<tr>
+<td><code>Border</code></td>
+<td>— (un solo hijo, con marco)</td>
+<td>Bordes, esquinas redondeadas, relleno</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="window">Window</h2>
+<p>La ventana de la aplicación. Su contenido es <strong>un único</strong> elemento.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;Window x:Class=&quot;MiApp.MainWindow&quot;
+        xmlns=&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;
+        xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;
+        Title=&quot;‹título›&quot; Width=&quot;‹n›&quot; Height=&quot;‹n›&quot;&gt;
+    ‹un panel›
+&lt;/Window&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Valores</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Title</code></td>
+<td>Texto</td>
+<td>Título de la barra</td>
+</tr>
+<tr>
+<td><code>Width</code>, <code>Height</code></td>
+<td>Número</td>
+<td>Tamaño inicial</td>
+</tr>
+<tr>
+<td><code>MinWidth</code>, <code>MinHeight</code></td>
+<td>Número</td>
+<td>Tamaño mínimo al redimensionar</td>
+</tr>
+<tr>
+<td><code>WindowStartupLocation</code></td>
+<td><code>CenterScreen</code>, <code>CenterOwner</code>, <code>Manual</code></td>
+<td>Dónde aparece</td>
+</tr>
+<tr>
+<td><code>ResizeMode</code></td>
+<td><code>CanResize</code>, <code>CanMinimize</code>, <code>NoResize</code></td>
+<td>Si se puede redimensionar</td>
+</tr>
+<tr>
+<td><code>SizeToContent</code></td>
+<td><code>Manual</code>, <code>Width</code>, <code>Height</code>, <code>WidthAndHeight</code></td>
+<td>Ajustar el tamaño al contenido</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Eventos:</strong> <code>Loaded</code>, <code>Closing</code>, <code>Closed</code>.</p>
+<p class="callout"><strong>Atención:</strong> <code>x:Class</code> debe coincidir con el espacio de nombres y la clase del <code>.xaml.cs</code>. Si renombras uno, renombra el otro.</p>
+<h2 id="stackpanel">StackPanel</h2>
+<p>Apila sus hijos en vertical (por defecto) u horizontal.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;StackPanel Orientation=&quot;Vertical | Horizontal&quot;&gt;
+    ‹hijos›
+&lt;/StackPanel&gt;
+</code></pre>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;StackPanel Orientation=&quot;Horizontal&quot; HorizontalAlignment=&quot;Right&quot;&gt;
+    &lt;Button Content=&quot;Aceptar&quot; Margin=&quot;0,0,8,0&quot;/&gt;
+    &lt;Button Content=&quot;Cancelar&quot;/&gt;
+&lt;/StackPanel&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> no tiene <code>Spacing</code> ni <code>Padding</code> en WPF. La separación se da con <code>Margin</code> en los hijos o con un estilo implícito.</p>
+<h2 id="grid">Grid</h2>
+<p>Divide el espacio en filas y columnas. Cada hijo dice en qué celda va con <code>Grid.Row</code> y <code>Grid.Column</code>.</p>
+<p><strong>Sintaxis (forma corta, .NET 9+)</strong></p>
+<pre><code class="language-xml">&lt;Grid RowDefinitions=&quot;‹tamaño›,‹tamaño›…&quot; ColumnDefinitions=&quot;‹tamaño›,‹tamaño›…&quot;&gt;
+    &lt;‹Control› Grid.Row=&quot;‹n›&quot; Grid.Column=&quot;‹n›&quot;/&gt;
+&lt;/Grid&gt;
+</code></pre>
+<p><strong>Sintaxis (forma larga)</strong></p>
+<pre><code class="language-xml">&lt;Grid&gt;
+    &lt;Grid.RowDefinitions&gt;
+        &lt;RowDefinition Height=&quot;Auto&quot;/&gt;
+        &lt;RowDefinition Height=&quot;*&quot;/&gt;
+    &lt;/Grid.RowDefinitions&gt;
+    &lt;Grid.ColumnDefinitions&gt;
+        &lt;ColumnDefinition Width=&quot;120&quot;/&gt;
+        &lt;ColumnDefinition Width=&quot;*&quot; MinWidth=&quot;200&quot;/&gt;
+    &lt;/Grid.ColumnDefinitions&gt;
+&lt;/Grid&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tamaño</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Auto</code></td>
+<td>Lo que necesite el contenido</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>El espacio que sobra</td>
+</tr>
+<tr>
+<td><code>2*</code></td>
+<td>El doble de lo que sobra que <code>*</code></td>
+</tr>
+<tr>
+<td><code>150</code></td>
+<td>Fijo</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad adjunta (en el hijo)</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Grid.Row</code>, <code>Grid.Column</code></td>
+<td>Celda (empiezan en 0)</td>
+</tr>
+<tr>
+<td><code>Grid.RowSpan</code>, <code>Grid.ColumnSpan</code></td>
+<td>Ocupar varias filas o columnas</td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> sin <code>Grid.Row</code> ni <code>Grid.Column</code> todos los hijos van a la celda 0,0 y se superponen. Mezclar la forma corta y la larga da el error MC3063. <code>ShowGridLines="True"</code> muestra las líneas para depurar.</p>
+<h2 id="dockpanel">DockPanel</h2>
+<p>Pega cada hijo a un borde; el último rellena el espacio restante.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;DockPanel LastChildFill=&quot;True&quot;&gt;
+    &lt;‹Control› DockPanel.Dock=&quot;Top | Bottom | Left | Right&quot;/&gt;
+    &lt;‹Control›/&gt;   &lt;!-- rellena --&gt;
+&lt;/DockPanel&gt;
+</code></pre>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;DockPanel&gt;
+    &lt;Menu DockPanel.Dock=&quot;Top&quot;&gt;…&lt;/Menu&gt;
+    &lt;StatusBar DockPanel.Dock=&quot;Bottom&quot;&gt;…&lt;/StatusBar&gt;
+    &lt;TextBox AcceptsReturn=&quot;True&quot;/&gt;
+&lt;/DockPanel&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> el orden de los hijos importa. Cada uno se coloca en el espacio que dejaron los anteriores.</p>
+<h2 id="wrappanel">WrapPanel</h2>
+<p>Como un <code>StackPanel</code> horizontal que salta de línea cuando no cabe.</p>
+<pre><code class="language-xml">&lt;WrapPanel Orientation=&quot;Horizontal&quot; ItemWidth=&quot;‹n›&quot;&gt;
+    &lt;Button Content=&quot;Uno&quot;/&gt; &lt;Button Content=&quot;Dos&quot;/&gt; &lt;Button Content=&quot;Tres&quot;/&gt;
+&lt;/WrapPanel&gt;
+</code></pre>
+<h2 id="uniformgrid">UniformGrid</h2>
+<p>Reparte los hijos en celdas del mismo tamaño, en orden.</p>
+<pre><code class="language-xml">&lt;UniformGrid Rows=&quot;‹n›&quot; Columns=&quot;‹n›&quot;&gt;
+    &lt;Button Content=&quot;7&quot;/&gt; &lt;Button Content=&quot;8&quot;/&gt; &lt;Button Content=&quot;9&quot;/&gt;
+&lt;/UniformGrid&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> no admite <code>Grid.Row</code>; los hijos se colocan en el orden en que se escriben.</p>
+<h2 id="canvas">Canvas</h2>
+<p>Posición absoluta en píxeles. No se adapta al tamaño de la ventana.</p>
+<pre><code class="language-xml">&lt;Canvas&gt;
+    &lt;Ellipse Canvas.Left=&quot;‹x›&quot; Canvas.Top=&quot;‹y›&quot; Width=&quot;40&quot; Height=&quot;40&quot; Fill=&quot;Red&quot;/&gt;
+&lt;/Canvas&gt;
+</code></pre>
+<pre><code class="language-csharp">Canvas.SetLeft(miElipse, 100);   // mover desde C#
+</code></pre>
+<h2 id="border">Border</h2>
+<p>Envuelve a un único hijo para darle marco, fondo, esquinas redondeadas o relleno.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;Border BorderBrush=&quot;‹color›&quot; BorderThickness=&quot;‹grosor›&quot; CornerRadius=&quot;‹radio›&quot; Padding=&quot;‹relleno›&quot; Background=&quot;‹color›&quot;&gt;
+    ‹un hijo›
+&lt;/Border&gt;
+</code></pre>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;Border BorderBrush=&quot;Gray&quot; BorderThickness=&quot;1&quot; CornerRadius=&quot;6&quot; Padding=&quot;10&quot;&gt;
+    &lt;StackPanel&gt;…&lt;/StackPanel&gt;
+&lt;/Border&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> solo admite un hijo; para varios, mete un panel dentro.</p>
+    <nav class="pager"><a class="prev" href="xaml.html">← Referencia XAML</a><a class="next" href="xaml-controles.html">Controles →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#window">Window</a></li><li><a href="#stackpanel">StackPanel</a></li><li><a href="#grid">Grid</a></li><li><a href="#dockpanel">DockPanel</a></li><li><a href="#wrappanel">WrapPanel</a></li><li><a href="#uniformgrid">UniformGrid</a></li><li><a href="#canvas">Canvas</a></li><li><a href="#border">Border</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

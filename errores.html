@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errores frecuentes · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html" class="active">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    
+    <h1>Errores frecuentes</h1>
+    <p>Casi todos los errores de principiante en WPF se repiten. Antes de preguntar, busca el síntoma en esta tabla.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Qué pasa</th>
+<th>Causa más probable</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“La propiedad Content se ha establecido más de una vez”</td>
+<td>Dos controles dentro de una <code>Window</code>, <code>Button</code> o <code>Border</code></td>
+<td>Envolverlos en un panel (<code>StackPanel</code>, <code>Grid</code>)</td>
+</tr>
+<tr>
+<td>“El nombre txtX no existe en el contexto actual”</td>
+<td>Falta <code>x:Name</code>, o está mal escrito (mayúsculas)</td>
+<td>Revisar el <code>x:Name</code> en el XAML</td>
+</tr>
+<tr>
+<td>“No se encuentra el método Btn_Click”</td>
+<td>Se borró o renombró el método, pero el XAML sigue apuntando a él</td>
+<td>Borrar <code>Click="…"</code> del XAML o recrear el método</td>
+</tr>
+<tr>
+<td>Dos controles salen uno encima de otro</td>
+<td>En un <code>Grid</code> sin <code>Grid.Row</code>/<code>Grid.Column</code> todos van a la celda 0,0</td>
+<td>Darles fila y columna</td>
+</tr>
+<tr>
+<td>El control ocupa toda la ventana</td>
+<td><code>HorizontalAlignment</code> y <code>VerticalAlignment</code> valen <code>Stretch</code> por defecto</td>
+<td>Darle alineación o colocarlo en una fila <code>Auto</code></td>
+</tr>
+<tr>
+<td><code>Spacing</code>, <code>PlaceholderText</code> o <code>CornerRadius</code> en un botón “no existen”</td>
+<td>Código copiado de WinUI, MAUI o Avalonia</td>
+<td>Usar <code>Margin</code>, el truco del <code>TextBlock</code> gris, o un <code>Border</code></td>
+</tr>
+<tr>
+<td>Error MC3063 en el <code>Grid</code></td>
+<td>Mezclar <code>RowDefinitions="…"</code> con <code>&lt;Grid.RowDefinitions&gt;</code></td>
+<td>Usar solo una de las dos formas</td>
+</tr>
+<tr>
+<td><code>NullReferenceException</code> al abrir la ventana</td>
+<td>Se usa un control antes de <code>InitializeComponent()</code>, o un evento como <code>TextChanged</code> salta durante la carga</td>
+<td>Mover el código después de <code>InitializeComponent()</code> o a <code>Loaded</code></td>
+</tr>
+<tr>
+<td><code>if (chk.IsChecked)</code> no compila</td>
+<td><code>IsChecked</code> es <code>bool?</code></td>
+<td><code>if (chk.IsChecked == true)</code></td>
+</tr>
+<tr>
+<td>El programa falla al convertir un número</td>
+<td><code>int.Parse</code> con texto vacío o con letras</td>
+<td><code>int.TryParse(txt.Text, out int n)</code></td>
+</tr>
+<tr>
+<td>“No se encuentra el recurso” al ejecutar</td>
+<td><code>x:Key</code> mal escrito o recurso fuera de alcance</td>
+<td>Revisar el nombre y si está en <code>Window.Resources</code> o <code>App.xaml</code></td>
+</tr>
+<tr>
+<td>El estilo no se aplica</td>
+<td>El control tiene el valor escrito a mano, o un estilo explícito anula al implícito</td>
+<td>Quitar el valor del control o usar <code>BasedOn</code></td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager"><a class="prev" href="cs-tipos.html">← Tipos y clases útiles</a><a class="next" href="bibliografia.html">Bibliografía →</a></nav>
+  </main>
+  
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

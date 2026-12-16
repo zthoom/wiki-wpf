@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliografía · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html" class="active">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    
+    <h1>Bibliografía</h1>
+    <h2 id="como-usar-esta-bibliografia">Cómo usar esta bibliografía</h2>
+<p>Para entender una etiqueta, lo mejor es <strong>verla funcionando</strong> primero y <strong>leer su referencia</strong> después. Esta tabla indica por dónde empezar según la duda:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Si quieres…</th>
+<th>Empieza por</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver qué controles existen y cómo se ven</td>
+<td>La aplicación WPF Gallery</td>
+</tr>
+<tr>
+<td>Entender una regla de sintaxis (<code>{ }</code>, <code>&lt;Control.Propiedad&gt;</code>, <code>x:</code>)</td>
+<td><em>XAML Syntax In Detail</em>, en Microsoft Learn</td>
+</tr>
+<tr>
+<td>Aprender un control o panel concreto con ejemplos cortos</td>
+<td>wpf-tutorial.com</td>
+</tr>
+<tr>
+<td>Conocer todas las propiedades de un control</td>
+<td>Su página de referencia de la API, en Microsoft Learn</td>
+</tr>
+<tr>
+<td>Estudiar un tema a fondo y de forma ordenada</td>
+<td>Los libros de referencia</td>
+</tr>
+<tr>
+<td>Ver qué está pasando en tu propia ventana</td>
+<td>Las herramientas de Visual Studio</td>
+</tr>
+</tbody>
+</table></div>
+<p>Todas las páginas de Microsoft Learn están disponibles en español cambiando <code>en-us</code> por <code>es-es</code> en la dirección. La traducción es automática, así que ante una frase confusa conviene leer el original en inglés.</p>
+<h2 id="documentacion-oficial-de-microsoft">Documentación oficial de Microsoft</h2>
+<p>Es la fuente más fiable y la que está al día con .NET 10. Las páginas de “Información general” explican los conceptos; las de referencia de la API listan todas las propiedades de cada clase.</p>
+<h3 id="sintaxis-de-xaml">Sintaxis de XAML</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Qué explica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/xaml/">Información general sobre XAML</a></td>
+<td>Punto de partida: elementos, atributos, sintaxis de propiedad como elemento, propiedades de contenido, extensiones de marcado, espacios de nombres y <code>x:Name</code></td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/advanced/xaml-syntax-in-detail">Sintaxis XAML en detalle</a></td>
+<td>Todas las reglas de la sintaxis con su nombre técnico. Es la página clave para “¿por qué se escribe así?”</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/advanced/markup-extensions-and-wpf-xaml">Extensiones de marcado</a></td>
+<td>Qué significan las llaves <code>{StaticResource}</code>, <code>{Binding}</code>, etc.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/xaml-services/namespace-language-features">Características del espacio de nombres x:</a></td>
+<td>Todo lo que empieza por <code>x:</code> (<code>x:Name</code>, <code>x:Key</code>, <code>x:Class</code>, <code>x:Type</code>…)</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/advanced/typeconverters-and-xaml">Convertidores de tipos</a></td>
+<td>Cómo un texto como <code>"10,5"</code> se convierte en un <code>Thickness</code></td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/properties/attached-properties-overview">Propiedades adjuntas</a></td>
+<td><code>Grid.Row</code>, <code>DockPanel.Dock</code> y similares</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/advanced/trees-in-wpf">Árboles en WPF</a></td>
+<td>El árbol lógico y el árbol visual: cómo se anidan los elementos</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="controles-y-contenedores">Controles y contenedores</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Qué explica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/controls/">Controles</a></td>
+<td>Catálogo de controles agrupados por función: botones, entrada de datos, menús, selección, layout… Cada uno enlaza a su referencia</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/controls/wpf-content-model">Modelo de contenido de WPF</a></td>
+<td>Por qué unos controles usan <code>Content</code>, otros <code>Text</code>, otros <code>Items</code> y otros <code>Children</code></td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/controls/panels-overview">Información general sobre paneles</a></td>
+<td>Todos los contenedores comparados, con ejemplos</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/controls/styles-templates-overview">Estilos y plantillas</a></td>
+<td>Amplía la lección 4 y adelanta las plantillas de control</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/data/">Enlace de datos</a></td>
+<td>Para la próxima lección de bindings</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="como-leer-una-pagina-de-referencia">Cómo leer una página de referencia</h3>
+<p>La referencia de una clase (por ejemplo, <a href="https://learn.microsoft.com/es-es/dotnet/api/system.windows.controls.dockpanel">DockPanel</a>) es larga, pero tiene siempre la misma estructura:</p>
+<ol>
+<li><strong>Ejemplos</strong>: casi siempre hay un fragmento de XAML listo para copiar. Es lo primero que conviene leer.</li>
+<li><strong>Propiedades</strong>: la lista completa. Las heredadas de clases base aparecen mezcladas; las propias del control suelen ser las interesantes.</li>
+<li><strong>Propiedades adjuntas</strong>: las que el control define para sus hijos, como <code>DockPanel.Dock</code>.</li>
+<li><strong>Eventos</strong>: lo que puede escucharse desde el code-behind.</li>
+</ol>
+<p>Cuidado con las páginas antiguas de .NET Framework: tienen la ruta <code>previous-versions</code> o el selector de versión en <em>.NET Framework</em>. Lo que explican suele seguir valiendo, pero los ejemplos pueden estar desfasados.</p>
+<h2 id="ver-los-controles-funcionando">Ver los controles funcionando</h2>
+<h3 id="wpf-gallery-aplicacion-de-microsoft">WPF Gallery (aplicación de Microsoft)</h3>
+<p>Aplicación gratuita de la <a href="https://apps.microsoft.com/detail/9ndlx60wx4kq">Microsoft Store</a> que muestra los controles y estilos de WPF para .NET 9 y posteriores. Es el equivalente a un catálogo interactivo: eliges un control, lo ves funcionando y consultas su XAML.</p>
+<p>Es el mejor recurso para descubrir <strong>qué etiquetas existen</strong> antes de buscar cómo se usan. Además, sirve para enseñar en clase: se proyecta y se recorren los controles.</p>
+<h3 id="repositorio-wpf-samples-github">Repositorio WPF-Samples (GitHub)</h3>
+<p><a href="https://github.com/microsoft/WPF-Samples">microsoft/WPF-Samples</a> contiene decenas de proyectos de ejemplo oficiales, organizados por tema (layout, controles, enlace de datos, estilos…). Incluye también el código fuente de WPF Gallery.</p>
+<ul>
+<li>La rama principal usa .NET 10 y necesita Visual Studio 2026; hay ramas <code>release/x.x</code> para versiones anteriores.</li>
+<li>Cada ejemplo es un proyecto independiente: se abre, se ejecuta y se modifica para ver qué pasa.</li>
+<li>Para empezar, son útiles las carpetas <em>Getting Started</em> y <em>Sample Applications</em>.</li>
+</ul>
+<h2 id="tutoriales-guiados">Tutoriales guiados</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://wpf-tutorial.com/">wpf-tutorial.com</a></td>
+<td>Tutorial gratuito y completo, organizado por temas con ejemplos cortos y capturas. Tiene versiones traducidas a otros idiomas y puede descargarse en PDF. Es el mejor paso intermedio entre estos apuntes y la documentación oficial.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/es-es/dotnet/desktop/wpf/get-started/create-app-visual-studio">Tutorial de WPF de Microsoft</a></td>
+<td>Crea una aplicación completa paso a paso con Visual Studio. Útil para ver cómo encajan todas las piezas.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un consejo para buscar en internet: añadir siempre <strong>“WPF”</strong> a la búsqueda. Muchos resultados de XAML son de WinUI, UWP, MAUI o Avalonia, que usan una sintaxis parecida pero con propiedades distintas (por ejemplo, <code>Spacing</code> o <code>PlaceholderText</code>, que no existen en WPF).</p>
+<h2 id="libros-de-referencia">Libros de referencia</h2>
+<p>No hay libros recientes de WPF: los clásicos son de la época de .NET Framework 4.5. Aun así, la sintaxis de XAML, los contenedores, los controles, los estilos y el enlace de datos apenas han cambiado desde entonces, así que siguen siendo válidos para todo lo que vamos a ver.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Libro</th>
+<th>Autor y año</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/wpf-45-unleashed/9780133497076/">WPF 4.5 Unleashed</a></td>
+<td>Adam Nathan, 2013 (Sams)</td>
+<td>El más recomendado para aprender. Su autor trabajó en WPF en Microsoft; explica muy bien el porqué de cada regla y está a todo color, con capturas del resultado de cada ejemplo.</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/pro-wpf-45/9781430243656/">Pro WPF 4.5 in C#</a></td>
+<td>Matthew MacDonald, 2012 (Apress)</td>
+<td>Más extenso y detallado. Mejor como libro de consulta que para leer de principio a fin.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ambos están en inglés. Lo que no cubren son las novedades de .NET 8 a 10 (por ejemplo, la sintaxis corta de filas y columnas del <code>Grid</code>); para eso, la documentación oficial.</p>
+<h2 id="herramientas-de-visual-studio-para-explorar-etiquetas">Herramientas de Visual Studio para explorar etiquetas</h2>
+<p>Muchas dudas se resuelven sin salir del editor:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Cómo se usa</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IntelliSense</td>
+<td>Ctrl+Espacio dentro de una etiqueta</td>
+<td>Lista todas las propiedades y eventos que admite ese control</td>
+</tr>
+<tr>
+<td>Ayuda contextual</td>
+<td>F1 con el cursor sobre una etiqueta</td>
+<td>Abre directamente su página de referencia en Microsoft Learn</td>
+</tr>
+<tr>
+<td>Ventana Propiedades</td>
+<td>F4 con un control seleccionado</td>
+<td>Muestra todas las propiedades agrupadas por categoría. Al cambiar una, se ve cómo se escribe en el XAML</td>
+</tr>
+<tr>
+<td>Recarga activa de XAML</td>
+<td>Cambiar el XAML con la aplicación en ejecución</td>
+<td>El cambio aparece al momento, sin volver a compilar. Ideal para experimentar</td>
+</tr>
+<tr>
+<td>Árbol visual dinámico</td>
+<td><em>Depurar &gt; Ventanas &gt; Árbol visual dinámico</em> durante la ejecución</td>
+<td>Muestra todos los elementos de la ventana y cómo están anidados, incluidos los que WPF crea por dentro de cada control</td>
+</tr>
+<tr>
+<td>Explorador de propiedades dinámicas</td>
+<td>Desde el árbol visual dinámico</td>
+<td>Muestra el valor real de cada propiedad y de dónde viene (atributo, estilo, valor por defecto…)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El árbol visual dinámico es especialmente útil para entender los contenedores: se ve qué espacio ocupa cada elemento y en qué orden los coloca el panel.</p>
+    <nav class="pager"><a class="prev" href="errores.html">← Errores frecuentes</a><span></span></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#como-usar-esta-bibliografia">Cómo usar esta bibliografía</a></li><li><a href="#documentacion-oficial-de-microsoft">Documentación oficial de Microsoft</a><ul><li><a href="#sintaxis-de-xaml">Sintaxis de XAML</a></li><li><a href="#controles-y-contenedores">Controles y contenedores</a></li><li><a href="#como-leer-una-pagina-de-referencia">Cómo leer una página de referencia</a></li></ul></li><li><a href="#ver-los-controles-funcionando">Ver los controles funcionando</a><ul><li><a href="#wpf-gallery-aplicacion-de-microsoft">WPF Gallery (aplicación de Microsoft)</a></li><li><a href="#repositorio-wpf-samples-github">Repositorio WPF-Samples (GitHub)</a></li></ul></li><li><a href="#tutoriales-guiados">Tutoriales guiados</a></li><li><a href="#libros-de-referencia">Libros de referencia</a></li><li><a href="#herramientas-de-visual-studio-para-explorar-etiquetas">Herramientas de Visual Studio para explorar etiquetas</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

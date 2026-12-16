@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code-behind y propiedades · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group open"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html" class="active">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="csharp.html">Referencia C#</a> › Code-behind y propiedades</p>
+    <h1>Code-behind y propiedades</h1>
+    <h2 id="estructura-del-code-behind">Estructura del code-behind</h2>
+<p>Cada ventana son dos archivos que forman <strong>una sola clase</strong>: <code>MainWindow.xaml</code> (la interfaz) y <code>MainWindow.xaml.cs</code> (el código).</p>
+<pre><code class="language-csharp">using System.Windows;
+using System.Windows.Controls;
+
+namespace MiApp                                  // debe coincidir con x:Class
+{
+    public partial class MainWindow : Window     // partial: la otra mitad sale del XAML
+    {
+        public MainWindow()
+        {
+            InitializeComponent();               // crea los controles del XAML
+            // aquí ya se pueden usar los controles
+        }
+
+        private void BtnGuardar_Click(object sender, RoutedEventArgs e)
+        {
+            // manejadores de eventos
+        }
+    }
+}
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>partial</code></td>
+<td>La clase está repartida: la otra parte la genera Visual Studio a partir del XAML (<code>MainWindow.g.cs</code>)</td>
+</tr>
+<tr>
+<td><code>: Window</code></td>
+<td>La ventana hereda de <code>Window</code>: por eso tiene <code>Title</code>, <code>Close()</code>, <code>Show()</code>…</td>
+</tr>
+<tr>
+<td><code>InitializeComponent()</code></td>
+<td>Lee el XAML y crea los objetos. Antes de esta línea los controles valen <code>null</code></td>
+</tr>
+<tr>
+<td><code>this</code></td>
+<td>La propia ventana: <code>this.Title = "Nuevo";</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="leer-y-escribir-propiedades">Leer y escribir propiedades</h2>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-csharp">‹nombreControl›.‹Propiedad› = ‹valor del tipo correcto›;   // escribir
+‹tipo› variable = ‹nombreControl›.‹Propiedad›;            // leer
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Propiedad</th>
+<th>Tipo C#</th>
+<th>Leer</th>
+<th>Escribir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextBox</code></td>
+<td><code>Text</code></td>
+<td><code>string</code></td>
+<td><code>string s = txtNombre.Text;</code></td>
+<td><code>txtNombre.Text = "";</code></td>
+</tr>
+<tr>
+<td><code>TextBlock</code></td>
+<td><code>Text</code></td>
+<td><code>string</code></td>
+<td><code>string s = lblTotal.Text;</code></td>
+<td><code>lblTotal.Text = $"{total:F2} €";</code></td>
+</tr>
+<tr>
+<td><code>Label</code></td>
+<td><code>Content</code></td>
+<td><code>object</code></td>
+<td><code>string s = lbl.Content.ToString();</code></td>
+<td><code>lbl.Content = "Hola";</code></td>
+</tr>
+<tr>
+<td><code>PasswordBox</code></td>
+<td><code>Password</code></td>
+<td><code>string</code></td>
+<td><code>string p = pwdClave.Password;</code></td>
+<td><code>pwdClave.Clear();</code></td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td><code>Content</code></td>
+<td><code>object</code></td>
+<td>—</td>
+<td><code>btn.Content = "Enviar";</code></td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td><code>IsEnabled</code></td>
+<td><code>bool</code></td>
+<td><code>bool a = btn.IsEnabled;</code></td>
+<td><code>btn.IsEnabled = false;</code></td>
+</tr>
+<tr>
+<td><code>CheckBox</code></td>
+<td><code>IsChecked</code></td>
+<td><code>bool?</code></td>
+<td><code>bool m = chk.IsChecked == true;</code></td>
+<td><code>chk.IsChecked = true;</code></td>
+</tr>
+<tr>
+<td><code>RadioButton</code></td>
+<td><code>IsChecked</code></td>
+<td><code>bool?</code></td>
+<td><code>if (rdb.IsChecked == true)</code></td>
+<td><code>rdb.IsChecked = true;</code></td>
+</tr>
+<tr>
+<td><code>ComboBox</code></td>
+<td><code>SelectedIndex</code></td>
+<td><code>int</code></td>
+<td><code>int i = cmb.SelectedIndex;</code></td>
+<td><code>cmb.SelectedIndex = 0;</code></td>
+</tr>
+<tr>
+<td><code>ComboBox</code></td>
+<td><code>SelectedItem</code></td>
+<td><code>object</code></td>
+<td><code>var it = (ComboBoxItem)cmb.SelectedItem;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ComboBox</code></td>
+<td><code>Text</code></td>
+<td><code>string</code></td>
+<td><code>string s = cmb.Text;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ListBox</code></td>
+<td><code>SelectedItem</code></td>
+<td><code>object</code></td>
+<td><code>var it = lst.SelectedItem;</code></td>
+<td><code>lst.SelectedItem = null;</code></td>
+</tr>
+<tr>
+<td><code>ListBox</code></td>
+<td><code>Items.Count</code></td>
+<td><code>int</code></td>
+<td><code>int n = lst.Items.Count;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Slider</code></td>
+<td><code>Value</code></td>
+<td><code>double</code></td>
+<td><code>int v = (int)sld.Value;</code></td>
+<td><code>sld.Value = 50;</code></td>
+</tr>
+<tr>
+<td>Cualquiera</td>
+<td><code>Visibility</code></td>
+<td><code>Visibility</code></td>
+<td><code>if (lbl.Visibility == Visibility.Visible)</code></td>
+<td><code>lbl.Visibility = Visibility.Collapsed;</code></td>
+</tr>
+<tr>
+<td>Cualquiera</td>
+<td><code>Background</code></td>
+<td><code>Brush</code></td>
+<td>—</td>
+<td><code>txt.Background = Brushes.MistyRose;</code></td>
+</tr>
+<tr>
+<td>Cualquiera</td>
+<td><code>Tag</code></td>
+<td><code>object</code></td>
+<td><code>string t = (string)btn.Tag;</code></td>
+<td><code>btn.Tag = 3;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> cuando una propiedad es <code>object</code> (<code>Content</code>, <code>SelectedItem</code>, <code>Tag</code>), hay que convertirla con <code>.ToString()</code> o con un cast <code>(Tipo)</code> antes de usarla.</p>
+<h2 id="comprobar-que-un-control-tiene-datos">Comprobar que un control tiene datos</h2>
+<pre><code class="language-csharp">if (string.IsNullOrWhiteSpace(txtNombre.Text))
+{
+    lblError.Text = &quot;El nombre es obligatorio&quot;;
+    lblError.Visibility = Visibility.Visible;
+    txtNombre.Focus();
+    return;
+}
+
+if (!int.TryParse(txtEdad.Text, out int edad))
+{
+    lblError.Text = &quot;La edad debe ser un número&quot;;
+    return;
+}
+
+if (cmbCiclo.SelectedIndex == -1) { … }   // nada seleccionado
+</code></pre>
+    <nav class="pager"><a class="prev" href="csharp.html">← Referencia C#</a><a class="next" href="cs-metodos.html">Métodos →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#estructura-del-code-behind">Estructura del code-behind</a></li><li><a href="#leer-y-escribir-propiedades">Leer y escribir propiedades</a></li><li><a href="#comprobar-que-un-control-tiene-datos">Comprobar que un control tiene datos</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

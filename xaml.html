@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencia XAML · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group open"><a href="xaml.html" class="active">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    
+    <h1>Referencia XAML</h1>
+    <p>Aquí está todo lo que se escribe en el archivo <code>.xaml</code>: etiquetas, atributos y sintaxis especial. Cada elemento tiene su ficha en una subpestaña.</p>
+<h2 id="anatomia-de-una-linea-de-xaml">Anatomía de una línea de XAML</h2>
+<pre><code class="language-xml">&lt;Button x:Name=&quot;btnGuardar&quot; Content=&quot;Guardar&quot; Width=&quot;100&quot; Grid.Row=&quot;2&quot; Click=&quot;BtnGuardar_Click&quot;/&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué es</th>
+<th>Dónde está su ficha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Button</code></td>
+<td><strong>Etiqueta</strong>: crea un objeto de esa clase</td>
+<td>Ventana y contenedores · Controles</td>
+</tr>
+<tr>
+<td><code>x:Name="btnGuardar"</code></td>
+<td><strong>Directiva x:</strong>: nombre para usarlo desde C#</td>
+<td>Sintaxis especial</td>
+</tr>
+<tr>
+<td><code>Content="Guardar"</code></td>
+<td><strong>Propiedad propia</strong> del control</td>
+<td>La ficha del control</td>
+</tr>
+<tr>
+<td><code>Width="100"</code></td>
+<td><strong>Propiedad común</strong> a casi todos los controles</td>
+<td>Atributos y propiedades</td>
+</tr>
+<tr>
+<td><code>Grid.Row="2"</code></td>
+<td><strong>Propiedad adjunta</strong>: la define el panel padre</td>
+<td>Sintaxis especial</td>
+</tr>
+<tr>
+<td><code>Click="BtnGuardar_Click"</code></td>
+<td><strong>Evento</strong>: método de C# que se ejecuta</td>
+<td>Sintaxis especial · <a href="cs-eventos.html">Referencia C# › Eventos</a></td>
+</tr>
+<tr>
+<td><code>/&gt;</code></td>
+<td>Cierre corto: la etiqueta no tiene contenido</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="convenciones-de-nombres">Convenciones de nombres</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Prefijo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextBox</code></td>
+<td><code>txt</code></td>
+<td><code>txtNombre</code></td>
+</tr>
+<tr>
+<td><code>TextBlock</code>, <code>Label</code></td>
+<td><code>lbl</code></td>
+<td><code>lblResultado</code></td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td><code>btn</code></td>
+<td><code>btnGuardar</code></td>
+</tr>
+<tr>
+<td><code>CheckBox</code></td>
+<td><code>chk</code></td>
+<td><code>chkCondiciones</code></td>
+</tr>
+<tr>
+<td><code>RadioButton</code></td>
+<td><code>rdb</code></td>
+<td><code>rdbManana</code></td>
+</tr>
+<tr>
+<td><code>ComboBox</code></td>
+<td><code>cmb</code></td>
+<td><code>cmbCiclo</code></td>
+</tr>
+<tr>
+<td><code>ListBox</code></td>
+<td><code>lst</code></td>
+<td><code>lstAlumnos</code></td>
+</tr>
+<tr>
+<td><code>Slider</code></td>
+<td><code>sld</code></td>
+<td><code>sldVolumen</code></td>
+</tr>
+<tr>
+<td><code>PasswordBox</code></td>
+<td><code>pwd</code></td>
+<td><code>pwdClave</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los manejadores de eventos se nombran <code>NombreControl_Evento</code>, empezando por mayúscula: <code>BtnGuardar_Click</code>.</p>
+    <nav class="pager"><a class="prev" href="apuntes.html">← Apuntes de clase</a><a class="next" href="xaml-contenedores.html">Ventana y contenedores →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#anatomia-de-una-linea-de-xaml">Anatomía de una línea de XAML</a></li><li><a href="#convenciones-de-nombres">Convenciones de nombres</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

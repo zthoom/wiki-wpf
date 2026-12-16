@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controles · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group open"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html" class="active">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="xaml.html">Referencia XAML</a> › Controles</p>
+    <h1>Controles</h1>
+    <p>Una ficha por control, con su sintaxis en XAML y cómo leerlo o escribirlo desde C#.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Guarda su valor en</th>
+<th>Tipo en C#</th>
+<th>Evento principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextBlock</code></td>
+<td><code>Text</code></td>
+<td><code>string</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Label</code></td>
+<td><code>Content</code></td>
+<td><code>object</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>TextBox</code></td>
+<td><code>Text</code></td>
+<td><code>string</code></td>
+<td><code>TextChanged</code></td>
+</tr>
+<tr>
+<td><code>PasswordBox</code></td>
+<td><code>Password</code></td>
+<td><code>string</code></td>
+<td><code>PasswordChanged</code></td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>Click</code></td>
+</tr>
+<tr>
+<td><code>CheckBox</code></td>
+<td><code>IsChecked</code></td>
+<td><code>bool?</code></td>
+<td><code>Checked</code>, <code>Unchecked</code></td>
+</tr>
+<tr>
+<td><code>RadioButton</code></td>
+<td><code>IsChecked</code></td>
+<td><code>bool?</code></td>
+<td><code>Checked</code></td>
+</tr>
+<tr>
+<td><code>ComboBox</code></td>
+<td><code>SelectedItem</code>, <code>SelectedIndex</code></td>
+<td><code>object</code>, <code>int</code></td>
+<td><code>SelectionChanged</code></td>
+</tr>
+<tr>
+<td><code>ListBox</code></td>
+<td><code>SelectedItem</code>, <code>SelectedIndex</code></td>
+<td><code>object</code>, <code>int</code></td>
+<td><code>SelectionChanged</code></td>
+</tr>
+<tr>
+<td><code>Slider</code></td>
+<td><code>Value</code></td>
+<td><code>double</code></td>
+<td><code>ValueChanged</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="controles-de-texto">Controles de texto</h2>
+<h3 id="textblock">TextBlock</h3>
+<p>Muestra texto que el usuario no puede editar.</p>
+<pre><code class="language-xml">&lt;TextBlock x:Name=&quot;lblResultado&quot; Text=&quot;‹texto›&quot; FontSize=&quot;16&quot; TextWrapping=&quot;Wrap&quot; Foreground=&quot;Gray&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">lblResultado.Text = $&quot;Total: {total:F2} €&quot;;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Valores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextWrapping</code></td>
+<td><code>NoWrap</code>, <code>Wrap</code></td>
+</tr>
+<tr>
+<td><code>TextAlignment</code></td>
+<td><code>Left</code>, <code>Center</code>, <code>Right</code>, <code>Justify</code></td>
+</tr>
+<tr>
+<td><code>TextTrimming</code></td>
+<td><code>None</code>, <code>CharacterEllipsis</code> (añade … si no cabe)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="label">Label</h3>
+<p>Rótulo de un campo. Con <code>_</code> y <code>Target</code> crea una tecla de acceso (Alt+letra) que lleva al control.</p>
+<pre><code class="language-xml">&lt;Label Content=&quot;_Nombre:&quot; Target=&quot;{Binding ElementName=txtNombre}&quot;/&gt;
+&lt;TextBox x:Name=&quot;txtNombre&quot;/&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> usa <code>Content</code>, no <code>Text</code>. Si no necesitas tecla de acceso, <code>TextBlock</code> es más ligero.</p>
+<h3 id="textbox">TextBox</h3>
+<p>Caja para escribir texto.</p>
+<pre><code class="language-xml">&lt;TextBox x:Name=&quot;txtNombre&quot; MaxLength=&quot;50&quot; TextChanged=&quot;TxtNombre_TextChanged&quot;/&gt;
+&lt;TextBox x:Name=&quot;txtNotas&quot; AcceptsReturn=&quot;True&quot; TextWrapping=&quot;Wrap&quot; Height=&quot;80&quot;
+         VerticalScrollBarVisibility=&quot;Auto&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">string nombre = txtNombre.Text.Trim();
+txtNombre.Clear();
+txtNombre.Focus();
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MaxLength</code></td>
+<td>Límite de caracteres</td>
+</tr>
+<tr>
+<td><code>IsReadOnly</code></td>
+<td>Se puede seleccionar y copiar, pero no editar</td>
+</tr>
+<tr>
+<td><code>AcceptsReturn</code></td>
+<td>Permite varias líneas con Intro</td>
+</tr>
+<tr>
+<td><code>VerticalScrollBarVisibility</code></td>
+<td><code>Auto</code> muestra barra si hace falta</td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> no existe <code>Placeholder</code> ni <code>PlaceholderText</code> en WPF. Ver el truco del <code>TextBlock</code> gris en Apuntes, lección 3.</p>
+<h3 id="passwordbox">PasswordBox</h3>
+<p>Caja para contraseñas: muestra puntos en lugar de letras.</p>
+<pre><code class="language-xml">&lt;PasswordBox x:Name=&quot;pwdClave&quot; PasswordChar=&quot;●&quot; MaxLength=&quot;20&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">if (pwdClave.Password.Length &lt; 6) { … }
+</code></pre>
+<p class="callout"><strong>Atención:</strong> usa <code>Password</code>, no <code>Text</code>. No admite bindings directos por seguridad, algo que importará en MVVM.</p>
+<h2 id="botones-y-seleccion">Botones y selección</h2>
+<h3 id="button">Button</h3>
+<p>Ejecuta una acción al pulsarlo.</p>
+<pre><code class="language-xml">&lt;Button x:Name=&quot;btnGuardar&quot; Content=&quot;_Guardar&quot; Click=&quot;BtnGuardar_Click&quot; IsDefault=&quot;True&quot; Padding=&quot;10,4&quot;/&gt;
+&lt;Button Content=&quot;Cancelar&quot; IsCancel=&quot;True&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">btnGuardar.IsEnabled = txtNombre.Text.Length &gt; 0;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content</code></td>
+<td>Texto o cualquier contenido (imagen, panel…)</td>
+</tr>
+<tr>
+<td><code>IsDefault</code></td>
+<td>Se pulsa con Intro</td>
+</tr>
+<tr>
+<td><code>IsCancel</code></td>
+<td>Se pulsa con Escape; en un diálogo, lo cierra</td>
+</tr>
+<tr>
+<td><code>IsEnabled</code></td>
+<td><code>False</code> lo desactiva</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="checkbox">CheckBox</h3>
+<p>Casilla que se marca o desmarca.</p>
+<pre><code class="language-xml">&lt;CheckBox x:Name=&quot;chkCondiciones&quot; Content=&quot;Acepto las condiciones&quot;
+          Checked=&quot;Chk_Cambio&quot; Unchecked=&quot;Chk_Cambio&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">if (chkCondiciones.IsChecked == true) { … }
+chkCondiciones.IsChecked = false;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> <code>IsChecked</code> es <code>bool?</code>. <code>if (chk.IsChecked)</code> no compila: hay que comparar con <code>== true</code>. Con <code>IsThreeState="True"</code> admite un tercer estado (<code>null</code>).</p>
+<h3 id="radiobutton">RadioButton</h3>
+<p>Opción excluyente: al marcar una se desmarcan las de su grupo.</p>
+<pre><code class="language-xml">&lt;RadioButton x:Name=&quot;rdbManana&quot; GroupName=&quot;Turno&quot; Content=&quot;Mañana&quot; IsChecked=&quot;True&quot;/&gt;
+&lt;RadioButton x:Name=&quot;rdbTarde&quot;  GroupName=&quot;Turno&quot; Content=&quot;Tarde&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">string turno = rdbManana.IsChecked == true ? &quot;Mañana&quot; : &quot;Tarde&quot;;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> sin <code>GroupName</code>, forman grupo los que están en el mismo panel.</p>
+<h3 id="combobox">ComboBox</h3>
+<p>Lista desplegable.</p>
+<pre><code class="language-xml">&lt;ComboBox x:Name=&quot;cmbCiclo&quot; SelectedIndex=&quot;0&quot; SelectionChanged=&quot;CmbCiclo_SelectionChanged&quot;&gt;
+    &lt;ComboBoxItem Content=&quot;DAM&quot;/&gt;
+    &lt;ComboBoxItem Content=&quot;DAW&quot;/&gt;
+    &lt;ComboBoxItem Content=&quot;ASIR&quot;/&gt;
+&lt;/ComboBox&gt;
+</code></pre>
+<pre><code class="language-csharp">int pos = cmbCiclo.SelectedIndex;                       // -1 si no hay selección
+var item = (ComboBoxItem)cmbCiclo.SelectedItem;
+string ciclo = item.Content.ToString();
+cmbCiclo.Items.Add(&quot;SMR&quot;);                              // añadir desde código
+</code></pre>
+<p class="callout"><strong>Atención:</strong> si los elementos se escriben como <code>ComboBoxItem</code>, <code>SelectedItem</code> es un <code>ComboBoxItem</code>, no un texto. Con <code>IsEditable="True"</code> el usuario puede escribir y se lee con <code>Text</code>.</p>
+<h3 id="listbox">ListBox</h3>
+<p>Lista visible de elementos seleccionables.</p>
+<pre><code class="language-xml">&lt;ListBox x:Name=&quot;lstAlumnos&quot; SelectionMode=&quot;Single&quot; Height=&quot;120&quot;&gt;
+    &lt;ListBoxItem Content=&quot;Ana&quot;/&gt;
+    &lt;ListBoxItem Content=&quot;Luis&quot;/&gt;
+&lt;/ListBox&gt;
+</code></pre>
+<pre><code class="language-csharp">lstAlumnos.Items.Add(&quot;Marta&quot;);
+lstAlumnos.Items.Remove(lstAlumnos.SelectedItem);
+int total = lstAlumnos.Items.Count;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>SelectionMode</code></th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Single</code></td>
+<td>Uno solo (por defecto)</td>
+</tr>
+<tr>
+<td><code>Multiple</code></td>
+<td>Varios con clic</td>
+</tr>
+<tr>
+<td><code>Extended</code></td>
+<td>Varios con Ctrl y Mayús; se leen con <code>SelectedItems</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="slider">Slider</h3>
+<p>Barra para elegir un número arrastrando.</p>
+<pre><code class="language-xml">&lt;Slider x:Name=&quot;sldVolumen&quot; Minimum=&quot;0&quot; Maximum=&quot;100&quot; Value=&quot;50&quot;
+        TickFrequency=&quot;10&quot; IsSnapToTickEnabled=&quot;True&quot; ValueChanged=&quot;SldVolumen_ValueChanged&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">int volumen = (int)sldVolumen.Value;   // Value es double
+</code></pre>
+<p class="callout"><strong>Atención:</strong> <code>ValueChanged</code> salta al cargar la ventana; si usas otros controles dentro, comprueba que no sean <code>null</code>.</p>
+<h2 id="otros-controles">Otros controles</h2>
+<h3 id="image">Image</h3>
+<p>Muestra una imagen añadida al proyecto.</p>
+<pre><code class="language-xml">&lt;Image Source=&quot;/Imagenes/logo.png&quot; Width=&quot;100&quot; Stretch=&quot;Uniform&quot;/&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> el archivo debe tener <em>Acción de compilación = Resource</em> en sus propiedades. <code>Stretch</code>: <code>None</code>, <code>Fill</code>, <code>Uniform</code> (mantiene proporción), <code>UniformToFill</code>.</p>
+<h3 id="menu-menuitem-y-separator">Menu, MenuItem y Separator</h3>
+<p>Barra de menú. Los <code>MenuItem</code> se anidan para crear submenús.</p>
+<pre><code class="language-xml">&lt;Menu DockPanel.Dock=&quot;Top&quot;&gt;
+    &lt;MenuItem Header=&quot;_Archivo&quot;&gt;
+        &lt;MenuItem Header=&quot;_Nuevo&quot; InputGestureText=&quot;Ctrl+N&quot; Click=&quot;Nuevo_Click&quot;/&gt;
+        &lt;Separator/&gt;
+        &lt;MenuItem Header=&quot;_Salir&quot; Click=&quot;Salir_Click&quot;/&gt;
+    &lt;/MenuItem&gt;
+&lt;/Menu&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> el texto va en <code>Header</code>, no en <code>Content</code>. <code>InputGestureText</code> solo muestra el atajo; no lo hace funcionar.</p>
+<h3 id="statusbar-y-statusbaritem">StatusBar y StatusBarItem</h3>
+<p>Barra de estado en la parte inferior.</p>
+<pre><code class="language-xml">&lt;StatusBar DockPanel.Dock=&quot;Bottom&quot;&gt;
+    &lt;StatusBarItem Content=&quot;Listo&quot;/&gt;
+    &lt;StatusBarItem HorizontalAlignment=&quot;Right&quot;&gt;
+        &lt;TextBlock x:Name=&quot;lblEstado&quot; Text=&quot;0 registros&quot;/&gt;
+    &lt;/StatusBarItem&gt;
+&lt;/StatusBar&gt;
+</code></pre>
+    <nav class="pager"><a class="prev" href="xaml-contenedores.html">← Ventana y contenedores</a><a class="next" href="xaml-propiedades.html">Atributos y propiedades →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#controles-de-texto">Controles de texto</a><ul><li><a href="#textblock">TextBlock</a></li><li><a href="#label">Label</a></li><li><a href="#textbox">TextBox</a></li><li><a href="#passwordbox">PasswordBox</a></li></ul></li><li><a href="#botones-y-seleccion">Botones y selección</a><ul><li><a href="#button">Button</a></li><li><a href="#checkbox">CheckBox</a></li><li><a href="#radiobutton">RadioButton</a></li><li><a href="#combobox">ComboBox</a></li><li><a href="#listbox">ListBox</a></li><li><a href="#slider">Slider</a></li></ul></li><li><a href="#otros-controles">Otros controles</a><ul><li><a href="#image">Image</a></li><li><a href="#menu-menuitem-y-separator">Menu, MenuItem y Separator</a></li><li><a href="#statusbar-y-statusbaritem">StatusBar y StatusBarItem</a></li></ul></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

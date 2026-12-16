@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos y estilos · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group open"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html" class="active">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="xaml.html">Referencia XAML</a> › Recursos y estilos</p>
+    <h1>Recursos y estilos</h1>
+    <p>Etiquetas para definir valores y aspecto una sola vez y reutilizarlos en toda la aplicación.</p>
+<h2 id="resources">Resources</h2>
+<p>Colección de recursos con nombre (<code>x:Key</code>). La tiene cualquier elemento; su alcance es ese elemento y todo lo que contiene.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;‹Elemento›.Resources&gt;
+    &lt;‹Tipo› x:Key=&quot;‹nombre›&quot; …/&gt;
+&lt;/‹Elemento›.Resources&gt;
+</code></pre>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;Window.Resources&gt;
+    &lt;SolidColorBrush x:Key=&quot;ColorPrincipal&quot; Color=&quot;#2B579A&quot;/&gt;
+    &lt;Thickness x:Key=&quot;MargenCampo&quot;&gt;0,0,0,8&lt;/Thickness&gt;
+&lt;/Window.Resources&gt;
+
+&lt;TextBox Margin=&quot;{StaticResource MargenCampo}&quot; BorderBrush=&quot;{StaticResource ColorPrincipal}&quot;/&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dónde</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Control.Resources&gt;</code></td>
+<td>Ese control y sus hijos</td>
+</tr>
+<tr>
+<td><code>&lt;Window.Resources&gt;</code></td>
+<td>Toda la ventana</td>
+</tr>
+<tr>
+<td><code>&lt;Application.Resources&gt;</code> (en <code>App.xaml</code>)</td>
+<td>Toda la aplicación</td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> con <code>StaticResource</code>, el recurso debe estar definido <strong>antes</strong> (más arriba o en un nivel superior) que el control que lo usa.</p>
+<h2 id="style">Style</h2>
+<p>Agrupa valores de propiedades para aplicarlos juntos a un tipo de control.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;Style TargetType=&quot;‹Control›&quot; x:Key=&quot;‹nombre, opcional›&quot; BasedOn=&quot;‹otro estilo, opcional›&quot;&gt;
+    &lt;Setter Property=&quot;‹Propiedad›&quot; Value=&quot;‹valor›&quot;/&gt;
+&lt;/Style&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Cómo</th>
+<th>Se aplica a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implícito</td>
+<td>Sin <code>x:Key</code></td>
+<td>Todos los controles de ese tipo en su alcance</td>
+</tr>
+<tr>
+<td>Explícito</td>
+<td>Con <code>x:Key</code></td>
+<td>Solo a los que ponen <code>Style="{StaticResource clave}"</code></td>
+</tr>
+<tr>
+<td>Heredado</td>
+<td><code>BasedOn="{StaticResource clave}"</code></td>
+<td>Copia el otro y añade o cambia setters</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;Style TargetType=&quot;Button&quot;&gt;
+    &lt;Setter Property=&quot;Padding&quot; Value=&quot;10,4&quot;/&gt;
+&lt;/Style&gt;
+&lt;Style x:Key=&quot;BotonPeligro&quot; TargetType=&quot;Button&quot; BasedOn=&quot;{StaticResource {x:Type Button}}&quot;&gt;
+    &lt;Setter Property=&quot;Background&quot; Value=&quot;Firebrick&quot;/&gt;
+    &lt;Setter Property=&quot;Foreground&quot; Value=&quot;White&quot;/&gt;
+&lt;/Style&gt;
+
+&lt;Button Content=&quot;Borrar&quot; Style=&quot;{StaticResource BotonPeligro}&quot;/&gt;
+</code></pre>
+<pre><code class="language-csharp">btnBorrar.Style = (Style)FindResource(&quot;BotonPeligro&quot;);
+</code></pre>
+<p class="callout"><strong>Atención:</strong> un estilo explícito sustituye al implícito (no se suman). Un valor escrito en el control gana siempre al estilo.</p>
+<h2 id="setter">Setter</h2>
+<p>Una pareja propiedad-valor dentro de un <code>Style</code> o un <code>Trigger</code>.</p>
+<pre><code class="language-xml">&lt;Setter Property=&quot;FontSize&quot; Value=&quot;14&quot;/&gt;
+&lt;Setter Property=&quot;Background&quot; Value=&quot;{StaticResource ColorPrincipal}&quot;/&gt;
+</code></pre>
+<p>Para valores complejos, <code>Value</code> se escribe como elemento:</p>
+<pre><code class="language-xml">&lt;Setter Property=&quot;Background&quot;&gt;
+    &lt;Setter.Value&gt;
+        &lt;LinearGradientBrush StartPoint=&quot;0,0&quot; EndPoint=&quot;0,1&quot;&gt;
+            &lt;GradientStop Color=&quot;White&quot; Offset=&quot;0&quot;/&gt;
+            &lt;GradientStop Color=&quot;LightGray&quot; Offset=&quot;1&quot;/&gt;
+        &lt;/LinearGradientBrush&gt;
+    &lt;/Setter.Value&gt;
+&lt;/Setter&gt;
+</code></pre>
+<h2 id="trigger">Trigger</h2>
+<p>Aplica setters solo mientras una propiedad tiene un valor. Al dejar de cumplirse, todo vuelve solo.</p>
+<p><strong>Sintaxis</strong></p>
+<pre><code class="language-xml">&lt;Style.Triggers&gt;
+    &lt;Trigger Property=&quot;‹Propiedad›&quot; Value=&quot;‹valor›&quot;&gt;
+        &lt;Setter Property=&quot;‹Propiedad›&quot; Value=&quot;‹valor›&quot;/&gt;
+    &lt;/Trigger&gt;
+&lt;/Style.Triggers&gt;
+</code></pre>
+<p><strong>Ejemplo</strong></p>
+<pre><code class="language-xml">&lt;Style TargetType=&quot;TextBox&quot;&gt;
+    &lt;Style.Triggers&gt;
+        &lt;Trigger Property=&quot;IsKeyboardFocused&quot; Value=&quot;True&quot;&gt;
+            &lt;Setter Property=&quot;Background&quot; Value=&quot;LightYellow&quot;/&gt;
+        &lt;/Trigger&gt;
+        &lt;Trigger Property=&quot;IsEnabled&quot; Value=&quot;False&quot;&gt;
+            &lt;Setter Property=&quot;Opacity&quot; Value=&quot;0.5&quot;/&gt;
+        &lt;/Trigger&gt;
+    &lt;/Style.Triggers&gt;
+&lt;/Style&gt;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedades habituales en triggers</th>
+<th>Cuándo es True</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsMouseOver</code></td>
+<td>El ratón está encima</td>
+</tr>
+<tr>
+<td><code>IsKeyboardFocused</code></td>
+<td>Tiene el foco del teclado</td>
+</tr>
+<tr>
+<td><code>IsEnabled</code></td>
+<td>Está activo</td>
+</tr>
+<tr>
+<td><code>IsChecked</code></td>
+<td>Está marcado (<code>CheckBox</code>, <code>RadioButton</code>)</td>
+</tr>
+<tr>
+<td><code>IsPressed</code></td>
+<td>Se está pulsando (<code>Button</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> el fondo de un <code>Button</code> con <code>IsMouseOver</code> lo controla su plantilla interna; un trigger de estilo no lo cambia. Se resolverá con plantillas de control.</p>
+<h2 id="resourcedictionary">ResourceDictionary</h2>
+<p>Archivo aparte con recursos y estilos, para compartirlos entre ventanas. Se crea con <em>Agregar &gt; Diccionario de recursos (WPF)</em>.</p>
+<p><strong>Estilos.xaml</strong></p>
+<pre><code class="language-xml">&lt;ResourceDictionary xmlns=&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;
+                    xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;&gt;
+    &lt;SolidColorBrush x:Key=&quot;ColorPrincipal&quot; Color=&quot;#2B579A&quot;/&gt;
+    &lt;Style TargetType=&quot;Button&quot;&gt;…&lt;/Style&gt;
+&lt;/ResourceDictionary&gt;
+</code></pre>
+<p><strong>App.xaml</strong></p>
+<pre><code class="language-xml">&lt;Application.Resources&gt;
+    &lt;ResourceDictionary&gt;
+        &lt;ResourceDictionary.MergedDictionaries&gt;
+            &lt;ResourceDictionary Source=&quot;Estilos.xaml&quot;/&gt;
+        &lt;/ResourceDictionary.MergedDictionaries&gt;
+    &lt;/ResourceDictionary&gt;
+&lt;/Application.Resources&gt;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> si <code>App.xaml</code> tiene otros recursos además del diccionario, van dentro del <code>&lt;ResourceDictionary&gt;</code>, después de <code>MergedDictionaries</code>.</p>
+    <nav class="pager"><a class="prev" href="xaml-sintaxis.html">← Sintaxis especial</a><a class="next" href="csharp.html">Referencia C# →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#resources">Resources</a></li><li><a href="#style">Style</a></li><li><a href="#setter">Setter</a></li><li><a href="#trigger">Trigger</a></li><li><a href="#resourcedictionary">ResourceDictionary</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

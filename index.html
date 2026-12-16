@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki WPF para Desarrollo de interfaces · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html" class="active">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    
+    <h1>Wiki WPF para Desarrollo de interfaces</h1>
+    <p>Wiki de consulta de WPF para el módulo de Desarrollo de interfaces. Reúne los apuntes de clase, una referencia de cada etiqueta, propiedad, método y evento visto, separada en XAML y C#, y la bibliografía para ampliar.</p>
+<h2 id="secciones">Secciones</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Qué encontrarás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="apuntes.html">Apuntes de clase</a></td>
+<td>Lo explicado en cada lección, en orden: para estudiar</td>
+</tr>
+<tr>
+<td><a href="xaml.html">Referencia XAML</a></td>
+<td>Una ficha por etiqueta y atributo de XAML: para consultar</td>
+</tr>
+<tr>
+<td><a href="xaml-contenedores.html">Ventana y contenedores</a></td>
+<td><code>Window</code>, <code>StackPanel</code>, <code>Grid</code>, <code>DockPanel</code>, <code>WrapPanel</code>, <code>UniformGrid</code>, <code>Canvas</code>, <code>Border</code></td>
+</tr>
+<tr>
+<td><a href="xaml-controles.html">Controles</a></td>
+<td><code>TextBlock</code>, <code>TextBox</code>, <code>Button</code>, <code>CheckBox</code>, <code>ComboBox</code>, <code>ListBox</code>, <code>Slider</code>, <code>Menu</code>…</td>
+</tr>
+<tr>
+<td><a href="xaml-propiedades.html">Atributos y propiedades</a></td>
+<td><code>Width</code>, <code>Margin</code>, <code>Padding</code>, alineación, colores, fuente, <code>Visibility</code>…</td>
+</tr>
+<tr>
+<td><a href="xaml-sintaxis.html">Sintaxis especial</a></td>
+<td><code>x:Name</code>, <code>x:Key</code>, propiedades adjuntas, propiedad como elemento, <code>{ }</code>, eventos</td>
+</tr>
+<tr>
+<td><a href="xaml-estilos.html">Recursos y estilos</a></td>
+<td><code>Resources</code>, <code>Style</code>, <code>Setter</code>, <code>Trigger</code>, <code>ResourceDictionary</code></td>
+</tr>
+<tr>
+<td><a href="csharp.html">Referencia C#</a></td>
+<td>Una ficha por método, propiedad y evento desde C#: para consultar</td>
+</tr>
+<tr>
+<td><a href="cs-codebehind.html">Code-behind y propiedades</a></td>
+<td>Estructura del code-behind y cómo leer y escribir cada propiedad</td>
+</tr>
+<tr>
+<td><a href="cs-metodos.html">Métodos</a></td>
+<td><code>Focus()</code>, <code>Clear()</code>, <code>Close()</code>, <code>ShowDialog()</code>, <code>MessageBox.Show()</code>, <code>Children.Add()</code>…</td>
+</tr>
+<tr>
+<td><a href="cs-eventos.html">Eventos</a></td>
+<td>Firma de un manejador, <code>sender</code>, <code>e</code>, eventos enrutados, <code>+=</code> y lambdas</td>
+</tr>
+<tr>
+<td><a href="cs-tipos.html">Tipos y clases útiles</a></td>
+<td><code>Brushes</code>, <code>Color</code>, <code>Thickness</code>, <code>Visibility</code>, <code>Key</code>, conversiones de texto a número</td>
+</tr>
+<tr>
+<td><a href="errores.html">Errores frecuentes</a></td>
+<td>Síntoma, causa y solución de los fallos típicos</td>
+</tr>
+<tr>
+<td><a href="bibliografia.html">Bibliografía</a></td>
+<td>Documentación oficial, tutoriales, libros y herramientas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="como-leer-una-ficha-de-referencia">Cómo leer una ficha de referencia</h2>
+<p>Cada etiqueta, propiedad o método tiene su ficha con el mismo orden:</p>
+<ol>
+<li><strong>Qué es</strong>: una frase.</li>
+<li><strong>Sintaxis</strong>: la forma general, con los valores entre <code>‹ ›</code>.</li>
+<li><strong>Ejemplo XAML</strong> y <strong>ejemplo C#</strong>: listos para copiar.</li>
+<li><strong>Atención</strong>: el error típico o el detalle que hay que recordar.</li>
+</ol>
+<h2 id="temas-del-curso">Temas del curso</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lección</th>
+<th>Tema</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>XAML: sintaxis básica</td>
+<td>Dada</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Contenedores</td>
+<td>Dada</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Controles y eventos</td>
+<td>Dada</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Recursos y estilos</td>
+<td>Dada</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Enlace de datos (bindings)</td>
+<td>Próximamente</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MVVM</td>
+<td>Próximamente</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager"><span></span><a class="next" href="apuntes.html">Apuntes de clase →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#secciones">Secciones</a></li><li><a href="#como-leer-una-ficha-de-referencia">Cómo leer una ficha de referencia</a></li><li><a href="#temas-del-curso">Temas del curso</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>

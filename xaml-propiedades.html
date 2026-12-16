@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atributos y propiedades · Wiki WPF</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="index.html"><span class="logo">WPF</span> Wiki de Desarrollo de interfaces</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar control, propiedad, método…" autocomplete="off" aria-label="Buscar">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><ul><li><a href="index.html">Inicio</a></li><li><a href="apuntes.html">Apuntes de clase</a></li><li class="group open"><a href="xaml.html">Referencia XAML</a><ul><li><a href="xaml-contenedores.html">Ventana y contenedores</a></li><li><a href="xaml-controles.html">Controles</a></li><li><a href="xaml-propiedades.html" class="active">Atributos y propiedades</a></li><li><a href="xaml-sintaxis.html">Sintaxis especial</a></li><li><a href="xaml-estilos.html">Recursos y estilos</a></li></ul></li><li class="group"><a href="csharp.html">Referencia C#</a><ul><li><a href="cs-codebehind.html">Code-behind y propiedades</a></li><li><a href="cs-metodos.html">Métodos</a></li><li><a href="cs-eventos.html">Eventos</a></li><li><a href="cs-tipos.html">Tipos y clases útiles</a></li></ul></li><li><a href="errores.html">Errores frecuentes</a></li><li><a href="bibliografia.html">Bibliografía</a></li></ul></aside>
+  <main class="content">
+    <p class="crumb"><a href="xaml.html">Referencia XAML</a> › Atributos y propiedades</p>
+    <h1>Atributos y propiedades</h1>
+    <p>Estas propiedades existen en casi todos los controles y paneles. En XAML se escriben como atributo; en C#, como propiedad del objeto. La columna C# indica el tipo, que es lo que hay que asignar.</p>
+<h2 id="tamano">Tamaño</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>XAML</th>
+<th>C#</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Width</code>, <code>Height</code></td>
+<td><code>Width="120"</code></td>
+<td><code>btn.Width = 120;</code> (<code>double</code>)</td>
+<td>Sin valor = se adapta al contenido o al hueco</td>
+</tr>
+<tr>
+<td><code>MinWidth</code>, <code>MaxWidth</code></td>
+<td><code>MinWidth="80"</code></td>
+<td><code>txt.MinWidth = 80;</code></td>
+<td>Limita el tamaño cuando el control se estira</td>
+</tr>
+<tr>
+<td><code>MinHeight</code>, <code>MaxHeight</code></td>
+<td><code>MaxHeight="200"</code></td>
+<td><code>lst.MaxHeight = 200;</code></td>
+<td>Ídem en vertical</td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> <code>Width="Auto"</code> es válido en XAML. En C# se escribe <code>double.NaN</code>.</p>
+<h2 id="espaciado">Espaciado</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>XAML</th>
+<th>C#</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Margin</code></td>
+<td><code>Margin="10"</code> · <code>"10,5"</code> · <code>"10,5,10,0"</code></td>
+<td><code>btn.Margin = new Thickness(10, 5, 10, 0);</code></td>
+<td>Espacio <strong>fuera</strong> del control</td>
+</tr>
+<tr>
+<td><code>Padding</code></td>
+<td><code>Padding="8,4"</code></td>
+<td><code>btn.Padding = new Thickness(8, 4, 8, 4);</code></td>
+<td>Espacio <strong>dentro</strong>, entre borde y contenido</td>
+</tr>
+</tbody>
+</table></div>
+<p>Orden de los cuatro valores: <strong>izquierda, arriba, derecha, abajo</strong> (sentido de las agujas del reloj empezando por la izquierda). Con dos valores: horizontal, vertical.</p>
+<h2 id="alineacion">Alineación</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Valores</th>
+<th>Qué alinea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HorizontalAlignment</code></td>
+<td><code>Left</code>, <code>Center</code>, <code>Right</code>, <code>Stretch</code></td>
+<td>El control dentro de su hueco</td>
+</tr>
+<tr>
+<td><code>VerticalAlignment</code></td>
+<td><code>Top</code>, <code>Center</code>, <code>Bottom</code>, <code>Stretch</code></td>
+<td>Ídem en vertical</td>
+</tr>
+<tr>
+<td><code>HorizontalContentAlignment</code></td>
+<td>Los mismos</td>
+<td>El contenido dentro del control (texto de un botón)</td>
+</tr>
+<tr>
+<td><code>VerticalContentAlignment</code></td>
+<td>Los mismos</td>
+<td>Ídem en vertical</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-csharp">btn.HorizontalAlignment = HorizontalAlignment.Right;
+</code></pre>
+<p class="callout"><strong>Atención:</strong> el valor por defecto es <code>Stretch</code>; por eso un botón en un <code>Grid</code> ocupa toda la celda.</p>
+<h2 id="colores">Colores</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>XAML</th>
+<th>C#</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Background</code></td>
+<td><code>Background="LightBlue"</code></td>
+<td><code>btn.Background = Brushes.LightBlue;</code></td>
+<td>Fondo</td>
+</tr>
+<tr>
+<td><code>Foreground</code></td>
+<td><code>Foreground="#2B579A"</code></td>
+<td><code>lbl.Foreground = new SolidColorBrush(Color.FromRgb(0x2B, 0x57, 0x9A));</code></td>
+<td>Color del texto</td>
+</tr>
+<tr>
+<td><code>BorderBrush</code></td>
+<td><code>BorderBrush="Gray"</code></td>
+<td><code>txt.BorderBrush = Brushes.Gray;</code></td>
+<td>Color del borde</td>
+</tr>
+<tr>
+<td><code>BorderThickness</code></td>
+<td><code>BorderThickness="1"</code></td>
+<td><code>txt.BorderThickness = new Thickness(1);</code></td>
+<td>Grosor del borde</td>
+</tr>
+<tr>
+<td><code>Opacity</code></td>
+<td><code>Opacity="0.5"</code></td>
+<td><code>img.Opacity = 0.5;</code></td>
+<td>De 0 (invisible) a 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Formatos de color en XAML: nombre (<code>Red</code>), hexadecimal <code>#RRGGBB</code> o con transparencia <code>#AARRGGBB</code> (<code>#802B579A</code> = 50 % opaco).</p>
+<p class="callout"><strong>Atención:</strong> en C# no se asigna un texto ni un <code>Color</code>: se asigna un <strong>pincel</strong> (<code>Brush</code>). Ver <a href="cs-tipos.html">Referencia C# › Tipos y clases útiles</a>.</p>
+<h2 id="fuente">Fuente</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>XAML</th>
+<th>C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FontSize</code></td>
+<td><code>FontSize="16"</code></td>
+<td><code>lbl.FontSize = 16;</code></td>
+</tr>
+<tr>
+<td><code>FontWeight</code></td>
+<td><code>FontWeight="Bold"</code></td>
+<td><code>lbl.FontWeight = FontWeights.Bold;</code></td>
+</tr>
+<tr>
+<td><code>FontStyle</code></td>
+<td><code>FontStyle="Italic"</code></td>
+<td><code>lbl.FontStyle = FontStyles.Italic;</code></td>
+</tr>
+<tr>
+<td><code>FontFamily</code></td>
+<td><code>FontFamily="Segoe UI"</code></td>
+<td><code>lbl.FontFamily = new FontFamily("Segoe UI");</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>Atención:</strong> la fuente se hereda: un <code>FontSize</code> en la <code>Window</code> se aplica a todos los controles de dentro que no tengan otro.</p>
+<h2 id="estado-y-comportamiento">Estado y comportamiento</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>XAML</th>
+<th>C#</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsEnabled</code></td>
+<td><code>IsEnabled="False"</code></td>
+<td><code>btn.IsEnabled = false;</code></td>
+<td>Gris e inactivo; afecta también a sus hijos</td>
+</tr>
+<tr>
+<td><code>Visibility</code></td>
+<td><code>Visibility="Collapsed"</code></td>
+<td><code>lblError.Visibility = Visibility.Visible;</code></td>
+<td><code>Visible</code>, <code>Hidden</code> (ocupa sitio), <code>Collapsed</code> (no ocupa)</td>
+</tr>
+<tr>
+<td><code>ToolTip</code></td>
+<td><code>ToolTip="Guarda los cambios"</code></td>
+<td><code>btn.ToolTip = "Guarda los cambios";</code></td>
+<td>Texto al pasar el ratón</td>
+</tr>
+<tr>
+<td><code>Cursor</code></td>
+<td><code>Cursor="Hand"</code></td>
+<td><code>btn.Cursor = Cursors.Hand;</code></td>
+<td>Forma del puntero</td>
+</tr>
+<tr>
+<td><code>IsHitTestVisible</code></td>
+<td><code>IsHitTestVisible="False"</code></td>
+<td>—</td>
+<td>El ratón lo atraviesa</td>
+</tr>
+<tr>
+<td><code>Focusable</code></td>
+<td><code>Focusable="False"</code></td>
+<td>—</td>
+<td>No recibe el foco</td>
+</tr>
+<tr>
+<td><code>TabIndex</code></td>
+<td><code>TabIndex="1"</code></td>
+<td>—</td>
+<td>Orden al pulsar Tab</td>
+</tr>
+<tr>
+<td><code>Tag</code></td>
+<td><code>Tag="7"</code></td>
+<td><code>int n = int.Parse((string)btn.Tag);</code></td>
+<td>Hueco libre para un dato propio</td>
+</tr>
+</tbody>
+</table></div>
+    <nav class="pager"><a class="prev" href="xaml-controles.html">← Controles</a><a class="next" href="xaml-sintaxis.html">Sintaxis especial →</a></nav>
+  </main>
+  <nav class="toc"><p class="toc-title">En esta página</p><ul><li><a href="#tamano">Tamaño</a></li><li><a href="#espaciado">Espaciado</a></li><li><a href="#alineacion">Alineación</a></li><li><a href="#colores">Colores</a></li><li><a href="#fuente">Fuente</a></li><li><a href="#estado-y-comportamiento">Estado y comportamiento</a></li></ul></nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="search-index.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>
